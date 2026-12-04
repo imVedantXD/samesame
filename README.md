@@ -10,6 +10,9 @@ both Sightseeing and Hotels. Team Infinite Innovators: Vedant Pandey, Siddhant P
 > **What the data is.** Simulated supplier feeds with known truth. There is no TBO data here.
 > Every number below was measured on four cities the model never saw, and is labelled as such.
 
+**Demo video (4 min) and slides:** *[Team: paste the two links here after uploading.]*
+The script of the video, and of a live demo, is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
+
 ## The idea in one minute
 
 Asking "are these two listings duplicates?" is the wrong question, because it has three answers.
@@ -52,7 +55,7 @@ The **Guided tour** button walks through ten steps (arrow keys work).
 2. **One card per product.** The same search with SameSame on: one card, with five bars that explain its rank.
 3. **Match the product, keep the difference.** 20 supplier records merged; 7 variants kept apart.
 4. **Every position has a reason.** Dominated offers say who beat them; every offer says the price at which it would lead.
-5. **Why are these two the same?** Product by probability, variant by logic, offer by arithmetic, each with evidence.
+5. **Ask why.** Any two listings: product by probability, variant by logic, offer by arithmetic, each with evidence.
 6. **Live search.** New prices arrive; nothing is matched again; the Go ranker reorders in about a millisecond.
 7. **Hotels.** Atlantis The Palm and Atlantis The Royal stay two hotels; rooms are mapped by class, bed, view, board.
 8. **Review desk.** Teach a phrase once, state a supplier habit, or answer one item. Undo anything.
