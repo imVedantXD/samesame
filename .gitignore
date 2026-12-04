@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+bin/
+.cache/
+data/catalog.db*
+data/catalog.json
+data/catalog.tmp
+data/train/
+data/test/
+data/external/
+*.log

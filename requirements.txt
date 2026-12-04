@@ -1,0 +1,10 @@
+# Python 3.10+ (built and tested on 3.13)
+numpy>=2.0
+scipy>=1.13
+scikit-learn==1.6.1      # models/*.pkl are pickles of this version; re-run scripts/train.py after changing it
+rapidfuzz>=3.9
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# tests only
+pytest>=8
+httpx>=0.27
