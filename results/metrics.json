@@ -1,0 +1,1976 @@
+{
+ "generated_at": "2026-12-04 16:28:16 UTC",
+ "data": "Synthetic supplier feeds from scripts/simulate.py (seed 7). Not TBO data.",
+ "protocol": "Fitted and tuned on 10 training cities; reported on 4 held-out cities.",
+ "model": {
+  "hotel": {
+   "t_high": 0.667,
+   "t_low": 0.667,
+   "t_block": 0.667,
+   "merge_budget": 0.01,
+   "split_budget": 0.01,
+   "labelled_pairs": 145138,
+   "labelled_matches": 4952,
+   "reliability_curve": [
+    {
+     "bin": "0.0-0.1",
+     "n": 139945,
+     "mean_p": 0.0002,
+     "match_rate": 0.0002
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 160,
+     "mean_p": 0.1562,
+     "match_rate": 0.1562
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 53,
+     "mean_p": 0.2642,
+     "match_rate": 0.2642
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 103,
+     "mean_p": 0.3204,
+     "match_rate": 0.3204
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 19,
+     "mean_p": 0.5263,
+     "match_rate": 0.5263
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 52,
+     "mean_p": 0.7885,
+     "match_rate": 0.7885
+    },
+    {
+     "bin": "0.9-1.0",
+     "n": 4806,
+     "mean_p": 0.9983,
+     "match_rate": 0.9983
+    }
+   ],
+   "version": "pair-gbdt-1.1"
+  },
+  "sightseeing": {
+   "t_high": 0.9442,
+   "t_low": 0.6477,
+   "t_block": 0.0356,
+   "merge_budget": 0.01,
+   "split_budget": 0.01,
+   "labelled_pairs": 56220,
+   "labelled_matches": 11909,
+   "reliability_curve": [
+    {
+     "bin": "0.0-0.1",
+     "n": 43132,
+     "mean_p": 0.0025,
+     "match_rate": 0.0025
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 453,
+     "mean_p": 0.1921,
+     "match_rate": 0.1921
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 678,
+     "mean_p": 0.233,
+     "match_rate": 0.233
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 144,
+     "mean_p": 0.3542,
+     "match_rate": 0.3542
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 159,
+     "mean_p": 0.434,
+     "match_rate": 0.434
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 14,
+     "mean_p": 0.5,
+     "match_rate": 0.5
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 200,
+     "mean_p": 0.695,
+     "match_rate": 0.695
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 336,
+     "mean_p": 0.756,
+     "match_rate": 0.756
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 199,
+     "mean_p": 0.8643,
+     "match_rate": 0.8643
+    },
+    {
+     "bin": "0.9-1.0",
+     "n": 10905,
+     "mean_p": 0.9964,
+     "match_rate": 0.9964
+    }
+   ],
+   "version": "pair-gbdt-1.1"
+  }
+ },
+ "test_set": {
+  "cities": [
+   "Dubai",
+   "Singapore",
+   "Paris",
+   "Bangkok"
+  ],
+  "listings": 26561,
+  "quarantined_rows": 0,
+  "suppliers": 6,
+  "feed_rates": {
+   "A": {
+    "thin": 0.04,
+    "out_of_vocabulary": 0.03,
+    "typo": 0.01
+   },
+   "B": {
+    "thin": 0.06,
+    "out_of_vocabulary": 0.06,
+    "typo": 0.03
+   },
+   "C": {
+    "thin": 0.3,
+    "out_of_vocabulary": 0.1,
+    "typo": 0.04
+   },
+   "D": {
+    "thin": 0.08,
+    "out_of_vocabulary": 0.06,
+    "typo": 0.02
+   },
+   "E": {
+    "thin": 0.2,
+    "out_of_vocabulary": 0.1,
+    "typo": 0.07
+   },
+   "F": {
+    "thin": 0.08,
+    "out_of_vocabulary": 0.06,
+    "typo": 0.03
+   }
+  },
+  "options_whose_distinguishing_fact_was_omitted": 79
+ },
+ "samesame": {
+  "hotel": {
+   "product": {
+    "precision": 1.0,
+    "recall": 0.9606,
+    "f1": 0.9799,
+    "true_pairs": 2997,
+    "predicted_pairs": 2879,
+    "correct_pairs": 2879,
+    "false_merge_pairs": 0,
+    "false_merge_rate": 0.0
+   },
+   "variant": {
+    "precision": 0.9958,
+    "recall": 0.5755,
+    "f1": 0.7295,
+    "true_pairs": 29519,
+    "predicted_pairs": 17060,
+    "correct_pairs": 16989,
+    "false_merge_pairs": 71,
+    "false_merge_rate": 0.0042
+   },
+   "options": 24063,
+   "records": 2014,
+   "products": 633,
+   "reviews_product": 82,
+   "reviews_variant": 4221,
+   "review_rate": 0.1788,
+   "status_share": {
+    "separate": 0.2052,
+    "unverified": 0.1872,
+    "verified": 0.6076
+   },
+   "false_merges": {
+    "false_merge_pairs": 71,
+    "caused_by_omitted_fact": 71,
+    "caused_by_identical_twin": 0,
+    "other": 0
+   }
+  },
+  "sightseeing": {
+   "product": {
+    "precision": 0.9921,
+    "recall": 0.9402,
+    "f1": 0.9655,
+    "true_pairs": 5638,
+    "predicted_pairs": 5343,
+    "correct_pairs": 5301,
+    "false_merge_pairs": 42,
+    "false_merge_rate": 0.0079
+   },
+   "variant": {
+    "precision": 1.0,
+    "recall": 0.5281,
+    "f1": 0.6912,
+    "true_pairs": 2973,
+    "predicted_pairs": 1570,
+    "correct_pairs": 1570,
+    "false_merge_pairs": 0,
+    "false_merge_rate": 0.0
+   },
+   "options": 2498,
+   "records": 1653,
+   "products": 309,
+   "reviews_product": 92,
+   "reviews_variant": 480,
+   "review_rate": 0.229,
+   "status_share": {
+    "separate": 0.2182,
+    "unverified": 0.219,
+    "verified": 0.5629
+   },
+   "false_merges": {
+    "false_merge_pairs": 0,
+    "caused_by_omitted_fact": 0,
+    "caused_by_identical_twin": 0,
+    "other": 0
+   }
+  }
+ },
+ "performance": {
+  "seconds": {
+   "extract_s": 1.914,
+   "block_s": 0.241,
+   "score_s": 4.55,
+   "variant_s": 1.827,
+   "enrich_s": 0.176,
+   "cluster_s": 2.643
+  },
+  "total_seconds": 11.35,
+  "listings": 26561,
+  "listings_per_second": 2340,
+  "peak_rss_mb": 562,
+  "destinations": 8,
+  "largest_destination": "hotel / Bangkok",
+  "largest_destination_seconds": 1.98,
+  "all_destinations_seconds": 7.44,
+  "wall_seconds": 9.36,
+  "geo_repaired": 92
+ },
+ "blocking": {
+  "hotel": {
+   "records": 2014,
+   "candidate_pairs": 113740,
+   "all_pairs": 506423,
+   "pairs_avoided": 0.7754,
+   "blocking_recall": 0.999,
+   "pairs_per_record": 56.4747
+  },
+  "sightseeing": {
+   "records": 1653,
+   "candidate_pairs": 25859,
+   "all_pairs": 343052,
+   "pairs_avoided": 0.9246,
+   "blocking_recall": 0.9993,
+   "pairs_per_record": 15.6437
+  }
+ },
+ "online": {
+  "python_reference_p50_ms": {
+   "hotel|Bangkok": 36.64,
+   "hotel|Dubai": 35.12,
+   "hotel|Paris": 42.86,
+   "hotel|Singapore": 41.56,
+   "sightseeing|Bangkok": 4.51,
+   "sightseeing|Dubai": 4.57,
+   "sightseeing|Paris": 4.04,
+   "sightseeing|Singapore": 5.27
+  },
+  "places": [
+   {
+    "place": "hotel|Bangkok",
+    "products": 162,
+    "offers": 5878,
+    "p50_ms": 8.956,
+    "p95_ms": 12.3111,
+    "p99_ms": 16.3241,
+    "max_ms": 32.1451
+   },
+   {
+    "place": "hotel|Dubai",
+    "products": 161,
+    "offers": 5612,
+    "p50_ms": 8.4761,
+    "p95_ms": 11.8317,
+    "p99_ms": 16.2942,
+    "max_ms": 20.6185
+   },
+   {
+    "place": "hotel|Paris",
+    "products": 154,
+    "offers": 6277,
+    "p50_ms": 9.3664,
+    "p95_ms": 12.0157,
+    "p99_ms": 16.0735,
+    "max_ms": 25.4278
+   },
+   {
+    "place": "hotel|Singapore",
+    "products": 156,
+    "offers": 6296,
+    "p50_ms": 9.5258,
+    "p95_ms": 12.6869,
+    "p99_ms": 16.7237,
+    "max_ms": 33.6806
+   },
+   {
+    "place": "sightseeing|Bangkok",
+    "products": 77,
+    "offers": 603,
+    "p50_ms": 0.9209,
+    "p95_ms": 1.7221,
+    "p99_ms": 2.2774,
+    "max_ms": 17.9877
+   },
+   {
+    "place": "sightseeing|Dubai",
+    "products": 81,
+    "offers": 609,
+    "p50_ms": 0.9068,
+    "p95_ms": 1.6302,
+    "p99_ms": 2.2173,
+    "max_ms": 7.8136
+   },
+   {
+    "place": "sightseeing|Paris",
+    "products": 73,
+    "offers": 558,
+    "p50_ms": 0.797,
+    "p95_ms": 1.4266,
+    "p99_ms": 1.9982,
+    "max_ms": 7.6861
+   },
+   {
+    "place": "sightseeing|Singapore",
+    "products": 78,
+    "offers": 728,
+    "p50_ms": 1.048,
+    "p95_ms": 1.9395,
+    "p99_ms": 2.5065,
+    "max_ms": 8.0117
+   }
+  ],
+  "searches_per_place": 2000,
+  "go_version": "go version go1.24.4 linux/amd64"
+ },
+ "baselines": {
+  "hotel": {
+   "fuzzy_geo": {
+    "variant": {
+     "precision": 0.1237,
+     "recall": 0.3228,
+     "f1": 0.1789,
+     "true_pairs": 29519,
+     "predicted_pairs": 77029,
+     "correct_pairs": 9530,
+     "false_merge_pairs": 67499,
+     "false_merge_rate": 0.8763
+    },
+    "threshold": 95,
+    "false_merges": {
+     "false_merge_pairs": 67499,
+     "caused_by_omitted_fact": 7176,
+     "caused_by_identical_twin": 59747,
+     "other": 576
+    }
+   },
+   "tfidf_geo": {
+    "variant": {
+     "precision": 0.2021,
+     "recall": 0.1634,
+     "f1": 0.1807,
+     "true_pairs": 29519,
+     "predicted_pairs": 23866,
+     "correct_pairs": 4823,
+     "false_merge_pairs": 19043,
+     "false_merge_rate": 0.7979
+    },
+    "threshold": 90,
+    "false_merges": {
+     "false_merge_pairs": 19043,
+     "caused_by_omitted_fact": 372,
+     "caused_by_identical_twin": 17983,
+     "other": 688
+    }
+   },
+   "two_stage": {
+    "product": {
+     "precision": 0.7389,
+     "recall": 0.8308,
+     "f1": 0.7822,
+     "true_pairs": 2997,
+     "predicted_pairs": 3370,
+     "correct_pairs": 2490,
+     "false_merge_pairs": 880,
+     "false_merge_rate": 0.2611
+    },
+    "variant": {
+     "precision": 0.4819,
+     "recall": 0.3466,
+     "f1": 0.4032,
+     "true_pairs": 29519,
+     "predicted_pairs": 21233,
+     "correct_pairs": 10232,
+     "false_merge_pairs": 11001,
+     "false_merge_rate": 0.5181
+    },
+    "settings": {
+     "t1": 95,
+     "recipe": "name+fields",
+     "scorer": "token_sort",
+     "t2": 50,
+     "train_f1": 0.4092
+    },
+    "false_merges": {
+     "false_merge_pairs": 11001,
+     "caused_by_omitted_fact": 158,
+     "caused_by_identical_twin": 126,
+     "other": 10717
+    }
+   }
+  },
+  "sightseeing": {
+   "fuzzy_geo": {
+    "variant": {
+     "precision": 0.2948,
+     "recall": 0.442,
+     "f1": 0.3537,
+     "true_pairs": 2973,
+     "predicted_pairs": 4457,
+     "correct_pairs": 1314,
+     "false_merge_pairs": 3143,
+     "false_merge_rate": 0.7052
+    },
+    "threshold": 95,
+    "false_merges": {
+     "false_merge_pairs": 3143,
+     "caused_by_omitted_fact": 180,
+     "caused_by_identical_twin": 2922,
+     "other": 41
+    }
+   },
+   "tfidf_geo": {
+    "variant": {
+     "precision": 0.3159,
+     "recall": 0.4578,
+     "f1": 0.3738,
+     "true_pairs": 2973,
+     "predicted_pairs": 4309,
+     "correct_pairs": 1361,
+     "false_merge_pairs": 2948,
+     "false_merge_rate": 0.6841
+    },
+    "threshold": 75,
+    "false_merges": {
+     "false_merge_pairs": 2948,
+     "caused_by_omitted_fact": 74,
+     "caused_by_identical_twin": 2813,
+     "other": 61
+    }
+   },
+   "two_stage": {
+    "product": {
+     "precision": 0.9164,
+     "recall": 0.7873,
+     "f1": 0.847,
+     "true_pairs": 5638,
+     "predicted_pairs": 4844,
+     "correct_pairs": 4439,
+     "false_merge_pairs": 405,
+     "false_merge_rate": 0.0836
+    },
+    "variant": {
+     "precision": 0.5305,
+     "recall": 0.5039,
+     "f1": 0.5168,
+     "true_pairs": 2973,
+     "predicted_pairs": 2824,
+     "correct_pairs": 1498,
+     "false_merge_pairs": 1326,
+     "false_merge_rate": 0.4695
+    },
+    "settings": {
+     "t1": 95,
+     "recipe": "name",
+     "scorer": "token_set",
+     "t2": 60,
+     "train_f1": 0.5199
+    },
+    "false_merges": {
+     "false_merge_pairs": 1326,
+     "caused_by_omitted_fact": 81,
+     "caused_by_identical_twin": 98,
+     "other": 1147
+    }
+   }
+  }
+ },
+ "buyer_view": {
+  "hotel": {
+   "no_matching": {
+    "searches": 20063,
+    "wrong_item_rate": 0.0,
+    "best_price_rate": 0.2693,
+    "mean_overpay_when_right": 0.0655
+   },
+   "fuzzy_geo": {
+    "searches": 20063,
+    "wrong_item_rate": 0.3723,
+    "best_price_rate": 0.2646,
+    "mean_overpay_when_right": 0.0456
+   },
+   "two_stage": {
+    "searches": 20063,
+    "wrong_item_rate": 0.2555,
+    "best_price_rate": 0.4059,
+    "mean_overpay_when_right": 0.0316
+   },
+   "samesame": {
+    "searches": 20063,
+    "wrong_item_rate": 0.003,
+    "best_price_rate": 0.6739,
+    "mean_overpay_when_right": 0.0226
+   },
+   "perfect_matching": {
+    "searches": 20063,
+    "wrong_item_rate": 0.0,
+    "best_price_rate": 1.0,
+    "mean_overpay_when_right": 0.0
+   }
+  },
+  "sightseeing": {
+   "no_matching": {
+    "searches": 2128,
+    "wrong_item_rate": 0.0,
+    "best_price_rate": 0.2965,
+    "mean_overpay_when_right": 0.0624
+   },
+   "fuzzy_geo": {
+    "searches": 2128,
+    "wrong_item_rate": 0.3346,
+    "best_price_rate": 0.3242,
+    "mean_overpay_when_right": 0.0443
+   },
+   "two_stage": {
+    "searches": 2128,
+    "wrong_item_rate": 0.2538,
+    "best_price_rate": 0.5371,
+    "mean_overpay_when_right": 0.0201
+   },
+   "samesame": {
+    "searches": 2128,
+    "wrong_item_rate": 0.0,
+    "best_price_rate": 0.6837,
+    "mean_overpay_when_right": 0.0227
+   },
+   "perfect_matching": {
+    "searches": 2128,
+    "wrong_item_rate": 0.0,
+    "best_price_rate": 1.0,
+    "mean_overpay_when_right": 0.0
+   }
+  }
+ },
+ "offers": {
+  "hotel": {
+   "price_first": {
+    "comparisons": 13398,
+    "offers_per_variant": 3.3155,
+    "dominated_share": 0.2692,
+    "expected_failure_cheapest_first": 0.0533,
+    "expected_failure_ranked": 0.0411,
+    "price_premium_of_ranked_lead": 0.0057,
+    "free_cancellation_cheapest_first": 0.1796,
+    "free_cancellation_ranked": 0.1882,
+    "lead_differs_from_cheapest": 0.2329
+   },
+   "balanced": {
+    "comparisons": 13398,
+    "offers_per_variant": 3.3155,
+    "dominated_share": 0.2692,
+    "expected_failure_cheapest_first": 0.0533,
+    "expected_failure_ranked": 0.0413,
+    "price_premium_of_ranked_lead": 0.0238,
+    "free_cancellation_cheapest_first": 0.1796,
+    "free_cancellation_ranked": 0.4978,
+    "lead_differs_from_cheapest": 0.4356
+   },
+   "flexible": {
+    "comparisons": 13398,
+    "offers_per_variant": 3.3155,
+    "dominated_share": 0.2692,
+    "expected_failure_cheapest_first": 0.0533,
+    "expected_failure_ranked": 0.0417,
+    "price_premium_of_ranked_lead": 0.0519,
+    "free_cancellation_cheapest_first": 0.1796,
+    "free_cancellation_ranked": 0.7244,
+    "lead_differs_from_cheapest": 0.6346
+   }
+  },
+  "sightseeing": {
+   "price_first": {
+    "comparisons": 1356,
+    "offers_per_variant": 3.1305,
+    "dominated_share": 0.2627,
+    "expected_failure_cheapest_first": 0.0543,
+    "expected_failure_ranked": 0.0422,
+    "price_premium_of_ranked_lead": 0.005,
+    "free_cancellation_cheapest_first": 0.2131,
+    "free_cancellation_ranked": 0.2161,
+    "lead_differs_from_cheapest": 0.208
+   },
+   "balanced": {
+    "comparisons": 1356,
+    "offers_per_variant": 3.1305,
+    "dominated_share": 0.2627,
+    "expected_failure_cheapest_first": 0.0543,
+    "expected_failure_ranked": 0.0414,
+    "price_premium_of_ranked_lead": 0.0226,
+    "free_cancellation_cheapest_first": 0.2131,
+    "free_cancellation_ranked": 0.4993,
+    "lead_differs_from_cheapest": 0.3997
+   },
+   "flexible": {
+    "comparisons": 1356,
+    "offers_per_variant": 3.1305,
+    "dominated_share": 0.2627,
+    "expected_failure_cheapest_first": 0.0543,
+    "expected_failure_ranked": 0.042,
+    "price_premium_of_ranked_lead": 0.0488,
+    "free_cancellation_cheapest_first": 0.2131,
+    "free_cancellation_ranked": 0.7072,
+    "lead_differs_from_cheapest": 0.5885
+   }
+  }
+ },
+ "content": {
+  "hotel": {
+   "multi_supplier_products": 526,
+   "fill_rate_best_single_supplier": 0.9256,
+   "fill_rate_merged": 0.9775,
+   "images_before": 3918,
+   "images_after": 2031,
+   "image_dedup_precision": 1.0,
+   "image_dedup_recall": 1.0
+  },
+  "sightseeing": {
+   "multi_supplier_products": 251,
+   "fill_rate_best_single_supplier": 0.9052,
+   "fill_rate_merged": 0.9665,
+   "images_before": 3080,
+   "images_after": 962,
+   "image_dedup_precision": 1.0,
+   "image_dedup_recall": 1.0
+  }
+ },
+ "terms": {
+  "hotel": {
+   "listings": 24063,
+   "cancellation_read_correctly": 0.9863,
+   "flagged_not_understood": 0.0137
+  },
+  "sightseeing": {
+   "listings": 2498,
+   "cancellation_read_correctly": 0.9856,
+   "flagged_not_understood": 0.0144
+  }
+ },
+ "suppliers": {
+  "A": {
+   "confirmed": 2567,
+   "failed": 33,
+   "estimated_reliability": 0.9871,
+   "true_reliability_hidden": 0.985
+  },
+  "B": {
+   "confirmed": 1752,
+   "failed": 48,
+   "estimated_reliability": 0.9733,
+   "true_reliability_hidden": 0.975
+  },
+  "C": {
+   "confirmed": 833,
+   "failed": 67,
+   "estimated_reliability": 0.9264,
+   "true_reliability_hidden": 0.93
+  },
+  "D": {
+   "confirmed": 1362,
+   "failed": 38,
+   "estimated_reliability": 0.9728,
+   "true_reliability_hidden": 0.97
+  },
+  "E": {
+   "confirmed": 542,
+   "failed": 58,
+   "estimated_reliability": 0.9054,
+   "true_reliability_hidden": 0.89
+  },
+  "F": {
+   "confirmed": 14,
+   "failed": 0,
+   "estimated_reliability": 0.9804,
+   "true_reliability_hidden": 0.96
+  }
+ },
+ "ablations": {
+  "guess_single_candidate": {
+   "hotel": {
+    "variant": {
+     "precision": 0.9926,
+     "recall": 0.5893,
+     "f1": 0.7396,
+     "true_pairs": 29519,
+     "predicted_pairs": 17526,
+     "correct_pairs": 17397,
+     "false_merge_pairs": 129,
+     "false_merge_rate": 0.0074
+    },
+    "review_rate": 0.1682,
+    "false_merges": {
+     "false_merge_pairs": 129,
+     "caused_by_omitted_fact": 71,
+     "caused_by_identical_twin": 33,
+     "other": 25
+    }
+   },
+   "sightseeing": {
+    "variant": {
+     "precision": 0.9959,
+     "recall": 0.5705,
+     "f1": 0.7254,
+     "true_pairs": 2973,
+     "predicted_pairs": 1703,
+     "correct_pairs": 1696,
+     "false_merge_pairs": 7,
+     "false_merge_rate": 0.0041
+    },
+    "review_rate": 0.207,
+    "false_merges": {
+     "false_merge_pairs": 7,
+     "caused_by_omitted_fact": 7,
+     "caused_by_identical_twin": 0,
+     "other": 0
+    }
+   }
+  },
+  "question_every_title_word": {
+   "hotel": {
+    "variant": {
+     "precision": 0.9958,
+     "recall": 0.5755,
+     "f1": 0.7295,
+     "true_pairs": 29519,
+     "predicted_pairs": 17060,
+     "correct_pairs": 16989,
+     "false_merge_pairs": 71,
+     "false_merge_rate": 0.0042
+    },
+    "review_rate": 0.1788,
+    "false_merges": {
+     "false_merge_pairs": 71,
+     "caused_by_omitted_fact": 71,
+     "caused_by_identical_twin": 0,
+     "other": 0
+    }
+   },
+   "sightseeing": {
+    "variant": {
+     "precision": 1.0,
+     "recall": 0.3902,
+     "f1": 0.5613,
+     "true_pairs": 2973,
+     "predicted_pairs": 1160,
+     "correct_pairs": 1160,
+     "false_merge_pairs": 0,
+     "false_merge_rate": 0.0
+    },
+    "review_rate": 0.2966,
+    "false_merges": {
+     "false_merge_pairs": 0,
+     "caused_by_omitted_fact": 0,
+     "caused_by_identical_twin": 0,
+     "other": 0
+    }
+   }
+  },
+  "kill_switch_no_automerge": {
+   "hotel": {
+    "variant": {
+     "precision": 1.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "true_pairs": 29519,
+     "predicted_pairs": 0,
+     "correct_pairs": 0,
+     "false_merge_pairs": 0,
+     "false_merge_rate": 0.0
+    },
+    "review_rate": 0.2426,
+    "false_merges": {
+     "false_merge_pairs": 0,
+     "caused_by_omitted_fact": 0,
+     "caused_by_identical_twin": 0,
+     "other": 0
+    }
+   },
+   "sightseeing": {
+    "variant": {
+     "precision": 1.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "true_pairs": 2973,
+     "predicted_pairs": 0,
+     "correct_pairs": 0,
+     "false_merge_pairs": 0,
+     "false_merge_rate": 0.0
+    },
+    "review_rate": 2.1978,
+    "false_merges": {
+     "false_merge_pairs": 0,
+     "caused_by_omitted_fact": 0,
+     "caused_by_identical_twin": 0,
+     "other": 0
+    }
+   }
+  }
+ },
+ "review": {
+  "note": "Reviewer simulated with the hidden truth: rules first (most blocking first), then item by item.",
+  "curve": {
+   "hotel": [
+    {
+     "answers": 0,
+     "stage": "automatic",
+     "precision": 0.9958,
+     "recall": 0.5755,
+     "f1": 0.7295,
+     "false_merge_rate": 0.0042,
+     "open_reviews": 4303,
+     "review_rate": 0.1788,
+     "product_precision": 1.0,
+     "product_recall": 0.9606
+    },
+    {
+     "answers": 3,
+     "stage": "rules taught",
+     "precision": 0.9962,
+     "recall": 0.6447,
+     "f1": 0.7828,
+     "false_merge_rate": 0.0038,
+     "open_reviews": 3365,
+     "review_rate": 0.1398,
+     "product_precision": 1.0,
+     "product_recall": 0.9606
+    },
+    {
+     "answers": 6,
+     "stage": "rules taught",
+     "precision": 0.9963,
+     "recall": 0.6643,
+     "f1": 0.7971,
+     "false_merge_rate": 0.0037,
+     "open_reviews": 3104,
+     "review_rate": 0.129,
+     "product_precision": 1.0,
+     "product_recall": 0.9606
+    },
+    {
+     "answers": 12,
+     "stage": "rules taught",
+     "precision": 0.9956,
+     "recall": 0.7066,
+     "f1": 0.8265,
+     "false_merge_rate": 0.0044,
+     "open_reviews": 2535,
+     "review_rate": 0.1053,
+     "product_precision": 1.0,
+     "product_recall": 0.9606
+    },
+    {
+     "answers": 25,
+     "stage": "rules taught",
+     "precision": 0.9959,
+     "recall": 0.7811,
+     "f1": 0.8755,
+     "false_merge_rate": 0.0041,
+     "open_reviews": 1774,
+     "review_rate": 0.0737,
+     "product_precision": 1.0,
+     "product_recall": 0.9606
+    },
+    {
+     "answers": 1799,
+     "stage": "item by item",
+     "precision": 0.9918,
+     "recall": 0.8927,
+     "f1": 0.9396,
+     "false_merge_rate": 0.0082,
+     "open_reviews": 115,
+     "review_rate": 0.0048,
+     "product_precision": 1.0,
+     "product_recall": 0.958
+    },
+    {
+     "answers": 1914,
+     "stage": "item by item",
+     "precision": 0.9916,
+     "recall": 0.9318,
+     "f1": 0.9608,
+     "false_merge_rate": 0.0084,
+     "open_reviews": 1,
+     "review_rate": 0.0,
+     "product_precision": 1.0,
+     "product_recall": 0.9923
+    },
+    {
+     "answers": 1915,
+     "stage": "item by item",
+     "precision": 0.9916,
+     "recall": 0.9319,
+     "f1": 0.9608,
+     "false_merge_rate": 0.0084,
+     "open_reviews": 0,
+     "review_rate": 0.0,
+     "product_precision": 1.0,
+     "product_recall": 0.9923
+    }
+   ],
+   "sightseeing": [
+    {
+     "answers": 0,
+     "stage": "automatic",
+     "precision": 1.0,
+     "recall": 0.5281,
+     "f1": 0.6912,
+     "false_merge_rate": 0.0,
+     "open_reviews": 572,
+     "review_rate": 0.229,
+     "product_precision": 0.9921,
+     "product_recall": 0.9402
+    },
+    {
+     "answers": 3,
+     "stage": "rules taught",
+     "precision": 1.0,
+     "recall": 0.5372,
+     "f1": 0.6989,
+     "false_merge_rate": 0.0,
+     "open_reviews": 573,
+     "review_rate": 0.2294,
+     "product_precision": 0.9921,
+     "product_recall": 0.9402
+    },
+    {
+     "answers": 6,
+     "stage": "rules taught",
+     "precision": 1.0,
+     "recall": 0.5644,
+     "f1": 0.7216,
+     "false_merge_rate": 0.0,
+     "open_reviews": 534,
+     "review_rate": 0.2138,
+     "product_precision": 0.9921,
+     "product_recall": 0.9402
+    },
+    {
+     "answers": 12,
+     "stage": "rules taught",
+     "precision": 1.0,
+     "recall": 0.5876,
+     "f1": 0.7403,
+     "false_merge_rate": 0.0,
+     "open_reviews": 500,
+     "review_rate": 0.2002,
+     "product_precision": 0.9921,
+     "product_recall": 0.9402
+    },
+    {
+     "answers": 25,
+     "stage": "rules taught",
+     "precision": 1.0,
+     "recall": 0.6667,
+     "f1": 0.8,
+     "false_merge_rate": 0.0,
+     "open_reviews": 400,
+     "review_rate": 0.1601,
+     "product_precision": 0.9921,
+     "product_recall": 0.9385
+    },
+    {
+     "answers": 41,
+     "stage": "rules taught",
+     "precision": 1.0,
+     "recall": 0.7323,
+     "f1": 0.8454,
+     "false_merge_rate": 0.0,
+     "open_reviews": 338,
+     "review_rate": 0.1353,
+     "product_precision": 0.9921,
+     "product_recall": 0.9413
+    },
+    {
+     "answers": 379,
+     "stage": "item by item",
+     "precision": 0.9986,
+     "recall": 0.9472,
+     "f1": 0.9722,
+     "false_merge_rate": 0.0014,
+     "open_reviews": 91,
+     "review_rate": 0.0364,
+     "product_precision": 0.9923,
+     "product_recall": 0.964
+    },
+    {
+     "answers": 470,
+     "stage": "item by item",
+     "precision": 0.9986,
+     "recall": 0.9802,
+     "f1": 0.9893,
+     "false_merge_rate": 0.0014,
+     "open_reviews": 26,
+     "review_rate": 0.0104,
+     "product_precision": 0.9925,
+     "product_recall": 0.9844
+    },
+    {
+     "answers": 496,
+     "stage": "item by item",
+     "precision": 0.9986,
+     "recall": 0.9862,
+     "f1": 0.9924,
+     "false_merge_rate": 0.0014,
+     "open_reviews": 0,
+     "review_rate": 0.0,
+     "product_precision": 0.9925,
+     "product_recall": 0.9924
+    }
+   ]
+  },
+  "rules_taught": {
+   "hotel": [
+    [
+     "hotel",
+     "E",
+     "convention",
+     "board",
+     "RO"
+    ],
+    [
+     "hotel",
+     "hollywood",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "hotel",
+     "kingsize",
+     "slot",
+     "bed",
+     "king"
+    ],
+    [
+     "hotel",
+     "stay 3 pay 2",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "hotel",
+     "early booker",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "hotel",
+     "flash sale",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "hotel",
+     "summer saver",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "hotel",
+     "american",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "hotel",
+     "web exclusive",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "hotel",
+     "cp",
+     "slot",
+     "board",
+     "BB"
+    ],
+    [
+     "hotel",
+     "full bed",
+     "slot",
+     "bed",
+     "double"
+    ],
+    [
+     "hotel",
+     "buffet",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "hotel",
+     "european plan",
+     "slot",
+     "board",
+     "RO"
+    ],
+    [
+     "hotel",
+     "ep",
+     "slot",
+     "board",
+     "RO"
+    ],
+    [
+     "hotel",
+     "queensize",
+     "slot",
+     "bed",
+     "queen"
+    ],
+    [
+     "hotel",
+     "urban view",
+     "slot",
+     "view",
+     "city"
+    ],
+    [
+     "hotel",
+     "skyline view",
+     "slot",
+     "view",
+     "city"
+    ],
+    [
+     "hotel",
+     "map",
+     "slot",
+     "board",
+     "HB"
+    ],
+    [
+     "hotel",
+     "park view",
+     "slot",
+     "view",
+     "garden"
+    ],
+    [
+     "hotel",
+     "dinner bed and breakfast",
+     "slot",
+     "board",
+     "HB"
+    ],
+    [
+     "hotel",
+     "gulf view",
+     "slot",
+     "view",
+     "sea"
+    ],
+    [
+     "hotel",
+     "extra large double bed",
+     "slot",
+     "bed",
+     "king"
+    ],
+    [
+     "hotel",
+     "poolside",
+     "slot",
+     "view",
+     "pool"
+    ],
+    [
+     "hotel",
+     "water view",
+     "slot",
+     "view",
+     "sea"
+    ],
+    [
+     "hotel",
+     "beachfront",
+     "slot",
+     "view",
+     "sea"
+    ]
+   ],
+   "sightseeing": [
+    [
+     "sightseeing",
+     "gold",
+     "distinct",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "gold seating",
+     "distinct",
+     null,
+     "gold"
+    ],
+    [
+     "sightseeing",
+     "silver",
+     "distinct",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "silver seating",
+     "distinct",
+     null,
+     "silver"
+    ],
+    [
+     "sightseeing",
+     "seat in coach",
+     "slot",
+     "transfers",
+     "shared"
+    ],
+    [
+     "sightseeing",
+     "shuttle from hotel",
+     "slot",
+     "transfers",
+     "shared"
+    ],
+    [
+     "sightseeing",
+     "wi fi on board",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "return coach",
+     "slot",
+     "transfers",
+     "shared"
+    ],
+    [
+     "sightseeing",
+     "platinum",
+     "distinct",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "quad bike",
+     "distinct",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "quad bike ride",
+     "distinct",
+     null,
+     "quad bike"
+    ],
+    [
+     "sightseeing",
+     "supper",
+     "slot",
+     "meal",
+     "dinner"
+    ],
+    [
+     "sightseeing",
+     "platinum seating",
+     "distinct",
+     null,
+     "platinum"
+    ],
+    [
+     "sightseeing",
+     "insurance",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "english speaking host",
+     "slot",
+     "guide",
+     "live"
+    ],
+    [
+     "sightseeing",
+     "souvenir photo",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "quad biking",
+     "distinct",
+     null,
+     "quad bike"
+    ],
+    [
+     "sightseeing",
+     "welcome drink",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "chauffeur driven",
+     "slot",
+     "transfers",
+     "private"
+    ],
+    [
+     "sightseeing",
+     "evening meal",
+     "slot",
+     "meal",
+     "dinner"
+    ],
+    [
+     "sightseeing",
+     "24 7 support",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "return coach from hotel",
+     "slot",
+     "transfers",
+     "shared"
+    ],
+    [
+     "sightseeing",
+     "escort",
+     "slot",
+     "guide",
+     "live"
+    ],
+    [
+     "sightseeing",
+     "chauffeur driven car",
+     "slot",
+     "transfers",
+     "private"
+    ],
+    [
+     "sightseeing",
+     "instant confirmation",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "mobile voucher",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "escorted",
+     "slot",
+     "guide",
+     "live"
+    ],
+    [
+     "sightseeing",
+     "sic",
+     "slot",
+     "transfers",
+     "shared"
+    ],
+    [
+     "sightseeing",
+     "locker",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "upper deck",
+     "distinct",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "map",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "service charges",
+     "ignore",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "headset commentary",
+     "slot",
+     "guide",
+     "audio"
+    ],
+    [
+     "sightseeing",
+     "midday meal",
+     "slot",
+     "meal",
+     "lunch"
+    ],
+    [
+     "sightseeing",
+     "camel ride",
+     "distinct",
+     null,
+     null
+    ],
+    [
+     "sightseeing",
+     "premium lounge",
+     "slot",
+     "access",
+     "vip"
+    ],
+    [
+     "sightseeing",
+     "express entry",
+     "slot",
+     "access",
+     "fast_track"
+    ],
+    [
+     "sightseeing",
+     "evening slot",
+     "slot",
+     "time",
+     "prime"
+    ],
+    [
+     "sightseeing",
+     "pvt",
+     "slot",
+     "transfers",
+     "private"
+    ],
+    [
+     "sightseeing",
+     "private chauffeur",
+     "slot",
+     "transfers",
+     "private"
+    ],
+    [
+     "sightseeing",
+     "jump the queue",
+     "slot",
+     "access",
+     "fast_track"
+    ]
+   ]
+  },
+  "buyer_view_after_review": {
+   "hotel": {
+    "searches": 20063,
+    "wrong_item_rate": 0.0055,
+    "best_price_rate": 0.945,
+    "mean_overpay_when_right": 0.0029
+   },
+   "sightseeing": {
+    "searches": 2128,
+    "wrong_item_rate": 0.0,
+    "best_price_rate": 0.9892,
+    "mean_overpay_when_right": 0.0008
+   }
+  },
+  "after_review": {
+   "hotel": {
+    "product": {
+     "precision": 1.0,
+     "recall": 0.9923,
+     "f1": 0.9961,
+     "true_pairs": 2997,
+     "predicted_pairs": 2974,
+     "correct_pairs": 2974,
+     "false_merge_pairs": 0,
+     "false_merge_rate": 0.0
+    },
+    "variant": {
+     "precision": 0.9916,
+     "recall": 0.9319,
+     "f1": 0.9608,
+     "true_pairs": 29519,
+     "predicted_pairs": 27743,
+     "correct_pairs": 27510,
+     "false_merge_pairs": 233,
+     "false_merge_rate": 0.0084
+    },
+    "options": 24063,
+    "records": 2014,
+    "products": 611,
+    "reviews_product": 0,
+    "reviews_variant": 0,
+    "review_rate": 0.0,
+    "status_share": {
+     "reviewed": 0.0645,
+     "separate": 0.1575,
+     "verified": 0.7781
+    },
+    "false_merges": {
+     "false_merge_pairs": 233,
+     "caused_by_omitted_fact": 167,
+     "caused_by_identical_twin": 66,
+     "other": 0
+    }
+   },
+   "sightseeing": {
+    "product": {
+     "precision": 0.9925,
+     "recall": 0.9924,
+     "f1": 0.9925,
+     "true_pairs": 5638,
+     "predicted_pairs": 5637,
+     "correct_pairs": 5595,
+     "false_merge_pairs": 42,
+     "false_merge_rate": 0.0075
+    },
+    "variant": {
+     "precision": 0.9986,
+     "recall": 0.9862,
+     "f1": 0.9924,
+     "true_pairs": 2973,
+     "predicted_pairs": 2936,
+     "correct_pairs": 2932,
+     "false_merge_pairs": 4,
+     "false_merge_rate": 0.0014
+    },
+    "options": 2498,
+    "records": 1653,
+    "products": 285,
+    "reviews_product": 0,
+    "reviews_variant": 0,
+    "review_rate": 0.0,
+    "status_share": {
+     "reviewed": 0.1041,
+     "separate": 0.1097,
+     "verified": 0.7862
+    },
+    "false_merges": {
+     "false_merge_pairs": 4,
+     "caused_by_omitted_fact": 4,
+     "caused_by_identical_twin": 0,
+     "other": 0
+    }
+   }
+  }
+ },
+ "scale": [
+  {
+   "seconds": {
+    "extract_s": 0.765,
+    "block_s": 0.084,
+    "score_s": 1.224,
+    "variant_s": 0.681,
+    "enrich_s": 0.079,
+    "cluster_s": 0.927
+   },
+   "total_seconds": 3.76,
+   "listings": 13159,
+   "listings_per_second": 3500,
+   "peak_rss_mb": 263,
+   "destinations": 8,
+   "largest_destination": "hotel / Bangkok",
+   "largest_destination_seconds": 0.51,
+   "all_destinations_seconds": 2.23,
+   "scale": 0.5,
+   "messy": 1.0,
+   "wall_seconds": 3.01,
+   "blocking": {
+    "hotel": {
+     "records": 988,
+     "candidate_pairs": 28880,
+     "all_pairs": 121729,
+     "pairs_avoided": 0.7628,
+     "blocking_recall": 1.0,
+     "pairs_per_record": 29.2308
+    },
+    "sightseeing": {
+     "records": 906,
+     "candidate_pairs": 8885,
+     "all_pairs": 102442,
+     "pairs_avoided": 0.9133,
+     "blocking_recall": 0.9887,
+     "pairs_per_record": 9.8068
+    }
+   }
+  },
+  {
+   "seconds": {
+    "extract_s": 1.857,
+    "block_s": 0.228,
+    "score_s": 4.603,
+    "variant_s": 1.57,
+    "enrich_s": 0.174,
+    "cluster_s": 2.413
+   },
+   "total_seconds": 10.84,
+   "listings": 26561,
+   "listings_per_second": 2449,
+   "peak_rss_mb": 361,
+   "destinations": 8,
+   "largest_destination": "hotel / Singapore",
+   "largest_destination_seconds": 1.91,
+   "all_destinations_seconds": 7.25,
+   "scale": 1.0,
+   "messy": 1.0,
+   "wall_seconds": 9.11,
+   "blocking": {
+    "hotel": {
+     "records": 2014,
+     "candidate_pairs": 113740,
+     "all_pairs": 506423,
+     "pairs_avoided": 0.7754,
+     "blocking_recall": 0.999,
+     "pairs_per_record": 56.4747
+    },
+    "sightseeing": {
+     "records": 1653,
+     "candidate_pairs": 25859,
+     "all_pairs": 343052,
+     "pairs_avoided": 0.9246,
+     "blocking_recall": 0.9993,
+     "pairs_per_record": 15.6437
+    }
+   }
+  },
+  {
+   "seconds": {
+    "extract_s": 3.528,
+    "block_s": 0.542,
+    "score_s": 11.869,
+    "variant_s": 3.902,
+    "enrich_s": 0.371,
+    "cluster_s": 6.499
+   },
+   "total_seconds": 26.71,
+   "listings": 54883,
+   "listings_per_second": 2055,
+   "peak_rss_mb": 557,
+   "destinations": 8,
+   "largest_destination": "hotel / Singapore",
+   "largest_destination_seconds": 4.05,
+   "all_destinations_seconds": 18.91,
+   "scale": 2.0,
+   "messy": 1.0,
+   "wall_seconds": 22.46,
+   "blocking": {
+    "hotel": {
+     "records": 4129,
+     "candidate_pairs": 267212,
+     "all_pairs": 2132037,
+     "pairs_avoided": 0.8747,
+     "blocking_recall": 0.9971,
+     "pairs_per_record": 64.7159
+    },
+    "sightseeing": {
+     "records": 3476,
+     "candidate_pairs": 105573,
+     "all_pairs": 1511427,
+     "pairs_avoided": 0.9302,
+     "blocking_recall": 0.9923,
+     "pairs_per_record": 30.372
+    }
+   }
+  },
+  {
+   "seconds": {
+    "extract_s": 6.05,
+    "block_s": 1.693,
+    "score_s": 41.438,
+    "variant_s": 6.968,
+    "enrich_s": 0.688,
+    "cluster_s": 15.308
+   },
+   "total_seconds": 72.14,
+   "listings": 106320,
+   "listings_per_second": 1474,
+   "peak_rss_mb": 995,
+   "destinations": 8,
+   "largest_destination": "hotel / Dubai",
+   "largest_destination_seconds": 12.73,
+   "all_destinations_seconds": 58.45,
+   "scale": 4.0,
+   "messy": 1.0,
+   "wall_seconds": 64.53,
+   "blocking": {
+    "hotel": {
+     "records": 8062,
+     "candidate_pairs": 955307,
+     "all_pairs": 8128728,
+     "pairs_avoided": 0.8825,
+     "blocking_recall": 0.9909,
+     "pairs_per_record": 118.495
+    },
+    "sightseeing": {
+     "records": 6218,
+     "candidate_pairs": 350952,
+     "all_pairs": 4835890,
+     "pairs_avoided": 0.9274,
+     "blocking_recall": 0.9922,
+     "pairs_per_record": 56.4413
+    }
+   }
+  }
+ ],
+ "robustness": [
+  {
+   "messiness": 0.5,
+   "hotel": {
+    "samesame": {
+     "precision": 0.9943,
+     "recall": 0.691,
+     "f1": 0.8154,
+     "false_merge_rate": 0.0057
+    },
+    "review_rate": 0.1221,
+    "two_stage_baseline": {
+     "precision": 0.5016,
+     "recall": 0.379,
+     "f1": 0.4317,
+     "false_merge_rate": 0.4984
+    }
+   },
+   "sightseeing": {
+    "samesame": {
+     "precision": 1.0,
+     "recall": 0.6918,
+     "f1": 0.8178,
+     "false_merge_rate": 0.0
+    },
+    "review_rate": 0.1567,
+    "two_stage_baseline": {
+     "precision": 0.5343,
+     "recall": 0.4535,
+     "f1": 0.4906,
+     "false_merge_rate": 0.4657
+    }
+   }
+  },
+  {
+   "messiness": 1.0,
+   "hotel": {
+    "samesame": {
+     "precision": 0.9958,
+     "recall": 0.5755,
+     "f1": 0.7295,
+     "false_merge_rate": 0.0042
+    },
+    "review_rate": 0.1788,
+    "two_stage_baseline": {
+     "precision": 0.4819,
+     "recall": 0.3466,
+     "f1": 0.4032,
+     "false_merge_rate": 0.5181
+    }
+   },
+   "sightseeing": {
+    "samesame": {
+     "precision": 1.0,
+     "recall": 0.5281,
+     "f1": 0.6912,
+     "false_merge_rate": 0.0
+    },
+    "review_rate": 0.229,
+    "two_stage_baseline": {
+     "precision": 0.5305,
+     "recall": 0.5039,
+     "f1": 0.5168,
+     "false_merge_rate": 0.4695
+    }
+   }
+  },
+  {
+   "messiness": 2.0,
+   "hotel": {
+    "samesame": {
+     "precision": 0.9951,
+     "recall": 0.407,
+     "f1": 0.5777,
+     "false_merge_rate": 0.0049
+    },
+    "review_rate": 0.2683,
+    "two_stage_baseline": {
+     "precision": 0.4567,
+     "recall": 0.3124,
+     "f1": 0.371,
+     "false_merge_rate": 0.5433
+    }
+   },
+   "sightseeing": {
+    "samesame": {
+     "precision": 0.9978,
+     "recall": 0.272,
+     "f1": 0.4275,
+     "false_merge_rate": 0.0022
+    },
+    "review_rate": 0.3557,
+    "two_stage_baseline": {
+     "precision": 0.5361,
+     "recall": 0.3985,
+     "f1": 0.4572,
+     "false_merge_rate": 0.4639
+    }
+   }
+  }
+ ],
+ "real_data": {
+  "source": "Fodors-Zagats restaurants, DeepMatcher 'Structured' release (pages.cs.wisc.edu/~anhai/data1/deepmatcher_data)",
+  "records": 864,
+  "train_pairs": 757,
+  "train_matches": 88,
+  "test_pairs": 189,
+  "test_matches": 22,
+  "fields_used": [
+   "name",
+   "address + city",
+   "cuisine type"
+  ],
+  "budgets": [
+   {
+    "false_merge_budget": 0.01,
+    "clean_matches_needed_to_certify": 299,
+    "certified": false,
+    "auto_merge": {
+     "merged": 0,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "sent_to_review": 22,
+    "matches_sent_to_review": 21,
+    "matches_rejected": 1
+   },
+   {
+    "false_merge_budget": 0.05,
+    "clean_matches_needed_to_certify": 59,
+    "certified": true,
+    "auto_merge": {
+     "merged": 19,
+     "correct": 19,
+     "precision": 1.0,
+     "recall": 0.8636,
+     "f1": 0.9268
+    },
+    "sent_to_review": 0,
+    "matches_sent_to_review": 0,
+    "matches_rejected": 3
+   }
+  ],
+  "plain_threshold_0.5": {
+   "merged": 21,
+   "correct": 21,
+   "precision": 1.0,
+   "recall": 0.9545,
+   "f1": 0.9767
+  }
+ },
+ "baseline_settings": {
+  "hotel": {
+   "fuzzy": 95,
+   "tfidf": 90,
+   "two_stage": {
+    "t1": 95,
+    "recipe": "name+fields",
+    "scorer": "token_sort",
+    "t2": 50,
+    "train_f1": 0.4092
+   }
+  },
+  "sightseeing": {
+   "fuzzy": 95,
+   "tfidf": 75,
+   "two_stage": {
+    "t1": 95,
+    "recipe": "name",
+    "scorer": "token_set",
+    "t2": 60,
+    "train_f1": 0.5199
+   }
+  }
+ },
+ "benchmark_seconds": 529.4
+}
