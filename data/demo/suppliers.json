@@ -1,0 +1,32 @@
+{
+ "A": {
+  "name": "Supplier A",
+  "confirmed": 2567,
+  "failed": 33
+ },
+ "B": {
+  "name": "Supplier B",
+  "confirmed": 1752,
+  "failed": 48
+ },
+ "C": {
+  "name": "Supplier C",
+  "confirmed": 833,
+  "failed": 67
+ },
+ "D": {
+  "name": "Supplier D",
+  "confirmed": 1362,
+  "failed": 38
+ },
+ "E": {
+  "name": "Supplier E",
+  "confirmed": 542,
+  "failed": 58
+ },
+ "F": {
+  "name": "Supplier F",
+  "confirmed": 14,
+  "failed": 0
+ }
+}

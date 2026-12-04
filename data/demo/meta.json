@@ -1,0 +1,43 @@
+{
+ "seed": 7,
+ "cities": [
+  "Dubai",
+  "Singapore"
+ ],
+ "hotels_per_city": 90,
+ "experiences_per_city": 45,
+ "listings": 7547,
+ "note": "Synthetic supplier feeds. Not TBO data.",
+ "rates": {
+  "A": {
+   "thin": 0.04,
+   "out_of_vocabulary": 0.03,
+   "typo": 0.01
+  },
+  "B": {
+   "thin": 0.06,
+   "out_of_vocabulary": 0.06,
+   "typo": 0.03
+  },
+  "C": {
+   "thin": 0.3,
+   "out_of_vocabulary": 0.1,
+   "typo": 0.04
+  },
+  "D": {
+   "thin": 0.08,
+   "out_of_vocabulary": 0.06,
+   "typo": 0.02
+  },
+  "E": {
+   "thin": 0.2,
+   "out_of_vocabulary": 0.1,
+   "typo": 0.07
+  },
+  "F": {
+   "thin": 0.08,
+   "out_of_vocabulary": 0.06,
+   "typo": 0.03
+  }
+ }
+}

@@ -1,0 +1,85 @@
+[
+ {
+  "file": "A_hotel.jsonl.gz",
+  "supplier": "A",
+  "vertical": "hotel",
+  "adapter": "tbo_hotel"
+ },
+ {
+  "file": "A_sightseeing.jsonl.gz",
+  "supplier": "A",
+  "vertical": "sightseeing",
+  "adapter": "fieldmap",
+  "config": "A_sightseeing"
+ },
+ {
+  "file": "B_hotel.jsonl.gz",
+  "supplier": "B",
+  "vertical": "hotel",
+  "adapter": "fieldmap",
+  "config": "B"
+ },
+ {
+  "file": "B_sightseeing.jsonl.gz",
+  "supplier": "B",
+  "vertical": "sightseeing",
+  "adapter": "fieldmap",
+  "config": "B"
+ },
+ {
+  "file": "C_hotel.jsonl.gz",
+  "supplier": "C",
+  "vertical": "hotel",
+  "adapter": "fieldmap",
+  "config": "C"
+ },
+ {
+  "file": "C_sightseeing.jsonl.gz",
+  "supplier": "C",
+  "vertical": "sightseeing",
+  "adapter": "fieldmap",
+  "config": "C"
+ },
+ {
+  "file": "D_hotel.jsonl.gz",
+  "supplier": "D",
+  "vertical": "hotel",
+  "adapter": "fieldmap",
+  "config": "D"
+ },
+ {
+  "file": "D_sightseeing.jsonl.gz",
+  "supplier": "D",
+  "vertical": "sightseeing",
+  "adapter": "fieldmap",
+  "config": "D"
+ },
+ {
+  "file": "E_hotel.jsonl.gz",
+  "supplier": "E",
+  "vertical": "hotel",
+  "adapter": "fieldmap",
+  "config": "E"
+ },
+ {
+  "file": "E_sightseeing.jsonl.gz",
+  "supplier": "E",
+  "vertical": "sightseeing",
+  "adapter": "fieldmap",
+  "config": "E"
+ },
+ {
+  "file": "F_hotel.jsonl.gz",
+  "supplier": "F",
+  "vertical": "hotel",
+  "adapter": "fieldmap",
+  "config": "F"
+ },
+ {
+  "file": "F_sightseeing.jsonl.gz",
+  "supplier": "F",
+  "vertical": "sightseeing",
+  "adapter": "fieldmap",
+  "config": "F"
+ }
+]
