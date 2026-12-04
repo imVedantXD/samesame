@@ -1,0 +1,42 @@
+{
+ "explode": "variants",
+ "fields": {
+  "product_code": "item_id",
+  "option_code": "@variant_id",
+  "title": "title",
+  "option": "@label",
+  "city": "location.city",
+  "lat": {
+   "path": "location.lat",
+   "as": "float"
+  },
+  "lon": {
+   "path": "location.lng",
+   "as": "float"
+  },
+  "star": {
+   "path": "stars",
+   "as": "float"
+  },
+  "address": "location.address",
+  "category": "type",
+  "description": "details",
+  "images": "gallery",
+  "attrs.meal": "@meal_plan",
+  "price": {
+   "path": "@rate",
+   "as": "float"
+  },
+  "currency": "@currency",
+  "cancel_text": "@refund_policy",
+  "pay_later": {
+   "path": "@pay_later",
+   "as": "bool"
+  },
+  "available": {
+   "path": "@on_request",
+   "equals": "false"
+  },
+  "option_notes": "@notes"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "explode": "options",
+ "fields": {
+  "product_code": "code",
+  "option_code": "@id",
+  "title": "name",
+  "option": "@name",
+  "city": "city",
+  "lat": {
+   "path": "geo.lat",
+   "as": "float"
+  },
+  "lon": {
+   "path": "geo.lng",
+   "as": "float"
+  },
+  "category": "category",
+  "description": "description",
+  "images": "images",
+  "attrs.inclusions": "@inclusions",
+  "price": {
+   "path": "@price.amount",
+   "as": "float"
+  },
+  "currency": "@price.currency",
+  "free_cancel_hours": {
+   "path": "@cancellation.free_until_hours",
+   "as": "float"
+  },
+  "refundable": {
+   "path": "@cancellation.refundable",
+   "as": "bool"
+  },
+  "pay_later": {
+   "path": "@pay_later",
+   "as": "bool"
+  },
+  "available": {
+   "path": "@available",
+   "as": "bool"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "explode": null,
+ "fields": {
+  "product_code": "pid",
+  "option_code": "oid",
+  "title": "productTitle",
+  "option": "optionTitle",
+  "city": "destination",
+  "lat": {
+   "path": "lat",
+   "as": "float"
+  },
+  "lon": {
+   "path": "lon",
+   "as": "float"
+  },
+  "star": {
+   "path": "stars",
+   "as": "float"
+  },
+  "address": "addr",
+  "category": "category",
+  "description": "about",
+  "images": "photos",
+  "attrs.inclusions": "includes",
+  "attrs.meal": "boardBasis",
+  "price": {
+   "path": "amount",
+   "as": "float"
+  },
+  "currency": "curr",
+  "cancel_text": "cancelPolicy",
+  "pay_later": {
+   "path": "payLater",
+   "as": "bool"
+  },
+  "available": {
+   "path": "status",
+   "equals": "AVAILABLE"
+  }
+ }
+}

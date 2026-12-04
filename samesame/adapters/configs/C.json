@@ -1,0 +1,50 @@
+{
+ "explode": null,
+ "fields": {
+  "product_code": "ID",
+  "option_code": "OPTID",
+  "title": "TITLE",
+  "option": "OPT",
+  "city": "CITY",
+  "lat": {
+   "path": "LATLONG",
+   "split": [
+    ",",
+    0
+   ],
+   "as": "float"
+  },
+  "lon": {
+   "path": "LATLONG",
+   "split": [
+    ",",
+    1
+   ],
+   "as": "float"
+  },
+  "star": {
+   "path": "RATING",
+   "as": "float"
+  },
+  "address": "ADDR",
+  "category": "CAT",
+  "description": "DESC",
+  "images": "IMG",
+  "attrs.inclusions": "INCL",
+  "attrs.meal": "BOARD",
+  "price": {
+   "path": "PRICE",
+   "as": "float"
+  },
+  "currency": "CCY",
+  "cancel_text": "CXL",
+  "pay_later": {
+   "path": "PAYLATER",
+   "equals": "Y"
+  },
+  "available": {
+   "path": "AVL",
+   "equals": "Y"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "explode": null,
+ "fields": {
+  "product_code": "sku",
+  "option_code": "option_sku",
+  "title": "name",
+  "option": "option",
+  "city": "city",
+  "lat": {
+   "path": "coords.0",
+   "as": "float"
+  },
+  "lon": {
+   "path": "coords.1",
+   "as": "float"
+  },
+  "star": {
+   "path": "star",
+   "as": "float"
+  },
+  "address": "address",
+  "category": "cat",
+  "description": "desc",
+  "images": "pics",
+  "attrs.inclusions": "incl",
+  "attrs.meal": "meal",
+  "price": {
+   "path": "price_inr",
+   "as": "float"
+  },
+  "currency": {
+   "const": "INR"
+  },
+  "cancel_text": "cancel",
+  "pay_later": {
+   "path": "pay_later",
+   "as": "bool"
+  },
+  "available": {
+   "path": "available",
+   "as": "bool"
+  }
+ }
+}
