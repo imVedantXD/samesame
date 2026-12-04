@@ -164,6 +164,9 @@ body.busy{cursor:progress}body.busy main .btn{pointer-events:none;opacity:.55}
 .tour .go{display:flex;gap:8px}.tour .btn{border-color:#fff;background:transparent;color:#fff}
 .tour .btn.next{background:var(--hl);border-color:var(--hl);color:var(--ink)}.tour .btn:disabled{opacity:.35}
 body.touring main{padding-bottom:130px}
+body.touring .toast{bottom:124px}                 /* messages float above the tour bar */
+.btn.pulse{box-shadow:0 0 0 4px var(--hl);animation:pulse 0.8s ease-in-out infinite alternate}
+@keyframes pulse{from{box-shadow:0 0 0 2px var(--hl)}to{box-shadow:0 0 0 7px var(--hl)}}
 
 /* proof */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:8px}

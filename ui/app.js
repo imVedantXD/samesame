@@ -129,7 +129,7 @@ async function results() {
     const strip = `<div class="strip">
       <div><b>${num(r.listings)}</b><span>supplier offers in ${esc(S.city)}</span></div>
       <div><b>${num(r.products)}</b><span>products after matching</span></div>
-      <div><b>${num(r.total)}</b><span>cards for this search</span></div>
+      <div><b>${num(r.total)}</b><span>${r.total === 1 ? 'card' : 'cards'} for this search</span></div>
       <div class="now"><b>${r.ms} ms</b><span>ranked by the ${r.engine === 'go' ? 'Go' : 'Python'} ranker</span></div></div>`;
     if (!r.total) { box.innerHTML = strip + '<div class="empty"><b>No products match</b>Try a shorter search, or switch destination.</div>'; return; }
     box.innerHTML = strip + `<div class="grid">${r.cards.map(cardHTML).join('')}</div>`;
@@ -250,8 +250,9 @@ async function viewProduct(id) {
   };
 }
 function variantHTML(v, vertical, lead) {
-  const pill = (lead ? '<span class="pill dark">ON THE CARD</span>' : '') + v.status === 'verified' ? `<span class="pill green">VERIFIED · ${v.suppliers.length} suppliers agree</span>`
+  const status = v.status === 'verified' ? `<span class="pill green">VERIFIED · ${v.suppliers.length} suppliers agree</span>`
     : v.status === 'unverified' ? '<span class="pill red">IN REVIEW · sold on its own until answered</span>' : '<span class="pill grey">SEPARATE · differs on a stated fact</span>';
+  const pill = status + (lead ? '<span class="pill dark">ON THE CARD</span>' : '');
   return `<div class="frame variant"><div class="head"><span class="badge bg-v">V</span><h3>${esc(v.label)}</h3>${pill}
       <span style="margin-left:auto">${v.suppliers.map(sup).join(' ')}</span></div>
     <div class="slots">${slotChips(v, vertical)}</div>
@@ -412,7 +413,7 @@ async function viewProof() {
   const v = S.pv, ss = m.samesame[v], bl = m.baselines[v], bv = m.buyer_view[v], of = m.offers[v].balanced, co = m.content[v], te = m.terms[v];
   const cur = m.review.curve[v], rules = cur.filter(r => r.stage !== 'item by item').slice(-1)[0], done = cur[cur.length - 1];
   const fm = ss.false_merges, perf = m.performance, on = (m.online || {}).places || [];
-  const place = on.find(p => p.place.startsWith(v)) || null;
+  const place = on.filter(p => p.place.startsWith(v)).sort((a, b) => b.offers - a.offers)[0] || null;   // the largest destination measured
   const rd = m.real_data;
   app.innerHTML = `<h1>Measured, <mark>not promised</mark>.</h1>
     <p class="sub">${esc(m.data)} ${esc(m.protocol)} ${num(m.test_set.listings)} listings from ${m.test_set.suppliers} suppliers in ${m.test_set.cities.join(', ')}. Reproduce with <span class="mono">python scripts/benchmark.py</span>.</p>
@@ -504,7 +505,7 @@ async function viewAudit() {
   app.innerHTML = `<h1>Every change leaves a <mark>receipt</mark>.</h1>
     <p class="sub">Append-only. Each receipt carries the hash of the one before it, so an edited or deleted row breaks the chain. Undo never deletes: it switches a decision off and rebuilds.</p>
     <div class="tiles"><div class="tile ${d.chain.ok ? 'hl' : ''}"><b>${d.chain.ok ? 'Intact' : 'BROKEN'}</b><span>hash chain over ${num(d.chain.receipts)} receipts${d.chain.ok ? '' : ', broken at #' + d.chain.broken_at}</span></div>
-      <div class="tile"><b>${num(st.decision)}</b><span>reviewer decisions stored</span><em>undone ones are kept, switched off</em></div>
+      <div class="tile"><b>${num(st.decision)}</b><span>reviewer ${st.decision === 1 ? 'decision' : 'decisions'} stored</span><em>undone ones are kept, switched off</em></div>
       <div class="tile"><b>${num(st.mapping)}</b><span>options mapped to a variant</span><em>${num(st.signature_slot)} slot facts kept with their evidence</em></div>
       <div class="tile dark"><b>${num(st.product)}</b><span>products · ${num(st.variant)} variants in the store</span></div></div>
     <div class="frame" style="margin-top:18px"><div class="body"><table><tr><th class="num">#</th><th>When (UTC)</th><th>Who</th><th>Action</th><th>Subject</th><th>Detail</th><th>Hash</th></tr>
@@ -536,11 +537,16 @@ const TOUR = [
    go: async () => { burj(); const id = await firstCard('sightseeing', 'Dubai', 'burj'); if (id) await show('#/p/' + id); }},
   {t: 'Every position has a reason', d: 'An offer that is beaten on every term is dropped and says by whom. Every other offer says what the extra money buys, and the price at which it would lead.',
    go: async () => { burj(); const id = await firstCard('sightseeing', 'Dubai', 'burj'); if (id) await show('#/p/' + id); const v = await waitFor('.variant'); if (v) window.scrollTo(0, v.getBoundingClientRect().top + window.scrollY - 86); }},
-  {t: 'Why are these two the same?', d: 'Three questions, three methods: the product is judged by probability, the variant by logic, the offer by arithmetic. Each shows its evidence.',
+  {t: 'Ask why', d: 'Same product: judged by probability. Different variant: judged by logic, because one stated fact differs. So these two prices are never compared: arithmetic stays inside a variant.',
    go: async () => { burj(); const id = await firstCard('sightseeing', 'Dubai', 'burj'); if (!id) return; await show('#/p/' + id); await waitFor('.variant');
-     const links = $$('.variant')[0] ? $$('[data-cmp]', $$('.variant')[0]) : []; if (links.length > 1) await openWhy(links[0].dataset.cmp, links[1].dataset.cmp); }},
+     const vs = $$('.variant'); const a = vs[0] && $('[data-cmp]', vs[0]), b = vs[1] && $('[data-cmp]', vs[1]); if (a && b) await openWhy(a.dataset.cmp, b.dataset.cmp); }},
   {t: 'Live search', d: 'Suppliers answer again with new prices. Nothing is matched again: each offer is found by its id and the Go ranker orders the response in milliseconds.',
-   go: async () => { burj(); const id = await firstCard('sightseeing', 'Dubai', 'burj'); if (!id) return; await show('#/p/' + id); const b = await waitFor('#live'); if (b) { b.click(); await waitFor('.livestrip'); window.scrollTo(0, $('.vhead').getBoundingClientRect().top + window.scrollY - 86); } }},
+   go: async () => { const mine = tourAt; burj(); const id = await firstCard('sightseeing', 'Dubai', 'burj'); if (!id) return; await show('#/p/' + id); const b = await waitFor('#live'); if (!b) return;
+     // show the cached order and the button for a moment, then press it
+     const top = () => window.scrollTo(0, $('.vhead').getBoundingClientRect().top + window.scrollY - 86);
+     top(); b.classList.add('pulse'); await new Promise(r => setTimeout(r, 1600));
+     if (tourAt !== mine || !document.body.contains(b)) return;
+     b.classList.remove('pulse'); b.click(); await waitFor('.livestrip'); if (tourAt === mine && $('.vhead')) top(); }},
   {t: 'Hotels: siblings stay apart', d: 'Atlantis The Palm and Atlantis The Royal share a name and a beach. They remain two hotels, and inside each one, rooms are mapped by class, bed, view and board.',
    go: async () => { Object.assign(S, {vertical: 'hotel', city: 'Dubai', q: 'atlantis', view: 'after', days: 14, profile: 'balanced', sort: 'recommended'}); await show('#/'); }},
   {t: 'Not sure? Ask once', d: 'What cannot be proven is still sold, on its own, and a question goes to the review desk. One answer about a phrase or a supplier habit clears every listing that uses it.',
