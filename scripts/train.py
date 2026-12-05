@@ -7,7 +7,6 @@ the other 30% calibrate it and set the two thresholds from the error budgets.
 """
 import argparse
 import json
-import pickle
 import sys
 import time
 from collections import defaultdict
@@ -64,14 +63,15 @@ if __name__ == "__main__":
     a = ap.parse_args()
     t0 = time.time()
     listings, problems = load_feeds(Path(a.data) / "feeds")
-    truth = json.loads((Path(a.data) / "truth.json").read_text())
+    truth = json.loads((Path(a.data) / "truth.json").read_text(encoding="utf-8"))
     data = labelled_pairs(listings, truth)
     Path(a.out).mkdir(exist_ok=True)
     report = {"listings": len(listings), "quarantined": len(problems), "features": ptier.FEATURES}
     for vertical, d in data.items():
         model = ptier.PairModel(a.merge_budget, a.split_budget).fit(d["X"], d["y"], d["g"])
-        with open(Path(a.out) / f"pair_{vertical}.pkl", "wb") as fh:
-            pickle.dump(model, fh)
+        # saved as plain numbers: any Python with numpy reads it, whatever scikit-learn is installed
+        (Path(a.out) / f"pair_{vertical}.json").write_text(
+            json.dumps(ptier.export_portable(model, d["X"]), separators=(",", ":")), encoding="utf-8", newline="\n")
         report[vertical] = {"records": d["records"], "candidate_pairs": int(len(d["y"])), "matching_pairs": int(d["y"].sum()),
                             "blocking_recall": round(d["found"] / max(d["true_pairs"], 1), 4),
                             "calibration_pairs": model.n_calibration,
@@ -79,5 +79,5 @@ if __name__ == "__main__":
                             "t_low": round(model.t_low, 4), "t_block": round(model.t_block, 4), "merge_budget": a.merge_budget, "split_budget": a.split_budget}
         print(vertical, report[vertical])
     report["seconds"] = round(time.time() - t0, 1)
-    (Path(a.out) / "training_report.json").write_text(json.dumps(report, indent=1))
+    (Path(a.out) / "training_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
     print("done in", report["seconds"], "s")

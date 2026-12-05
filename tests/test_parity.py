@@ -8,6 +8,7 @@ import json
 import shutil
 import socket
 import subprocess
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -41,10 +42,11 @@ def same(a, b, path="$"):
 @pytest.fixture(scope="module")
 def go(engine, tmp_path_factory):
     work = tmp_path_factory.mktemp("ranker")
-    binary, snap_file = work / "samesame-ranker", work / "catalog.json"
+    binary = work / ("samesame-ranker.exe" if sys.platform == "win32" else "samesame-ranker")
+    snap_file = work / "catalog.json"
     subprocess.run(["go", "build", "-o", str(binary), "."], cwd=ROOT / "ranker", check=True, capture_output=True)
     snapshot = engine.snapshot()
-    snap_file.write_text(json.dumps(snapshot))
+    snap_file.write_text(json.dumps(snapshot), encoding="utf-8")
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -66,7 +68,7 @@ def go(engine, tmp_path_factory):
                 time.sleep(0.05)
         else:
             pytest.fail("the Go ranker did not start")
-        yield call, json.loads(snap_file.read_text())
+        yield call, json.loads(snap_file.read_text(encoding="utf-8"))
     finally:
         proc.terminate()
         proc.wait(timeout=5)

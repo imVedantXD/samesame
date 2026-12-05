@@ -789,6 +789,21 @@ def shape(sup, vertical, rows):
     return out
 
 
+
+def write_feed(path, records):
+    """One JSON object per line, gzipped. The file carries no timestamp, so the same records give
+    the same bytes on every machine, and a feed whose records did not change is left untouched."""
+    data = "".join(json.dumps(rec, ensure_ascii=False) + "\n" for rec in records).encode("utf-8")
+    if path.exists():
+        try:
+            if gzip.decompress(path.read_bytes()) == data:
+                return
+        except OSError:
+            pass
+    with open(path, "wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as fh:
+        fh.write(data)
+
+
 def write_split(out_dir, cities, seed, n_hotels, n_sights):
     out_dir = Path(out_dir)
     (out_dir / "feeds").mkdir(parents=True, exist_ok=True)
@@ -813,21 +828,19 @@ def write_split(out_dir, cities, seed, n_hotels, n_sights):
         for vertical in ("hotel", "sightseeing"):
             mine = [r for r in rows if r["supplier"] == sup and r["vertical"] == vertical]
             name = f"{sup}_{vertical}.jsonl.gz"
-            with gzip.open(out_dir / "feeds" / name, "wt", encoding="utf-8") as fh:
-                for rec in shape(sup, vertical, mine):
-                    fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            write_feed(out_dir / "feeds" / name, shape(sup, vertical, mine))
             adapter = "tbo_hotel" if (sup == "A" and vertical == "hotel") else "fieldmap"
             entry = {"file": name, "supplier": sup, "vertical": vertical, "adapter": adapter}
             if adapter == "fieldmap":                # the TBO-shaped feed has its own adapter, no config
                 entry["config"] = "A_sightseeing" if sup == "A" else sup
             manifest.append(entry)
-    (out_dir / "feeds" / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    (out_dir / "suppliers.json").write_text(json.dumps(suppliers, indent=1))
-    (out_dir / "truth.json").write_text(json.dumps(truth))
+    (out_dir / "feeds" / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
+    (out_dir / "suppliers.json").write_text(json.dumps(suppliers, indent=1), encoding="utf-8", newline="\n")
+    (out_dir / "truth.json").write_text(json.dumps(truth), encoding="utf-8", newline="\n")
     meta = {"seed": seed, "cities": cities, "hotels_per_city": n_hotels, "experiences_per_city": n_sights,
             "listings": len(rows), "note": "Synthetic supplier feeds. Not TBO data.",
             "rates": {k: {"thin": v["thin"], "out_of_vocabulary": v["lt"], "typo": v["typo"]} for k, v in SUPPLIERS.items()}}
-    (out_dir / "meta.json").write_text(json.dumps(meta, indent=1))
+    (out_dir / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8", newline="\n")
     return meta
 
 

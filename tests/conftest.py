@@ -1,5 +1,4 @@
 import json
-import pickle
 import sys
 from pathlib import Path
 
@@ -8,6 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from samesame import ptier                        # noqa: E402
 from samesame.adapters import load_feeds          # noqa: E402
 from samesame.engine import Engine                # noqa: E402
 from samesame.lexicon import Lexicon              # noqa: E402
@@ -20,15 +20,15 @@ def lex():
 
 @pytest.fixture(scope="session")
 def models():
-    return {v: pickle.load(open(ROOT / "models" / f"pair_{v}.pkl", "rb")) for v in ("hotel", "sightseeing")}
+    return {v: ptier.load_model(ROOT / "models", v) for v in ("hotel", "sightseeing")}
 
 
 @pytest.fixture(scope="session")
 def demo():
     listings, problems = load_feeds(ROOT / "data" / "demo" / "feeds")
     return {"listings": listings, "problems": problems,
-            "truth": json.loads((ROOT / "data" / "demo" / "truth.json").read_text()),
-            "suppliers": json.loads((ROOT / "data" / "demo" / "suppliers.json").read_text())}
+            "truth": json.loads((ROOT / "data" / "demo" / "truth.json").read_text(encoding="utf-8")),
+            "suppliers": json.loads((ROOT / "data" / "demo" / "suppliers.json").read_text(encoding="utf-8"))}
 
 
 @pytest.fixture(scope="session")

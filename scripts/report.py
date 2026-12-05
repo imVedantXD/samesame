@@ -18,6 +18,10 @@ def num(x):
     return f"{x:,}"
 
 
+def mem(mb):
+    return "not measured" if mb is None else f"{mb} MB"
+
+
 def table(head, rows, text=1):
     """Markdown table; the first `text` columns are left-aligned, the rest right-aligned."""
     out = ["| " + " | ".join(head) + " |", "|" + "|".join("---" if i < text else "---:" for i in range(len(head))) + "|"]
@@ -30,7 +34,7 @@ def prf(x):
 
 
 def main():
-    m = json.loads((ROOT / "results" / "metrics.json").read_text())
+    m = json.loads((ROOT / "results" / "metrics.json").read_text(encoding="utf-8"))
     ts, perf = m["test_set"], m["performance"]
     o = []
     add = o.append
@@ -169,14 +173,14 @@ def main():
 
     add("## 8. Speed and size\n")
     add(f"Offline job on the held-out set: **{num(perf['listings'])} listings in {perf['wall_seconds']} s** "
-        f"({num(round(perf['listings'] / perf['wall_seconds']))} listings/s, one process, peak memory {perf['peak_rss_mb']} MB). "
+        f"({num(round(perf['listings'] / perf['wall_seconds']))} listings/s, one process, peak memory {mem(perf['peak_rss_mb'])}). "
         f"Stage seconds: " + ", ".join(f"{k[:-2]} {v}" for k, v in perf["seconds"].items()) + ". "
         f"Destinations are independent: the slowest of the {perf['destinations']} ({perf['largest_destination']}) took "
         f"{perf['largest_destination_seconds']} s of {perf['all_destinations_seconds']} s, which is the floor for a run "
         f"spread across machines. {perf['geo_repaired']} records had swapped or missing coordinates repaired from the other suppliers.\n")
     if m.get("scale"):
         add(table(["Listings", "Seconds (cold)", "Listings / s", "Peak memory", "Candidate pairs per record, hotels / sightseeing", "Blocking recall, hotels / sightseeing"], [
-            [num(s["listings"]), s["wall_seconds"], num(round(s["listings"] / s["wall_seconds"])), f"{s['peak_rss_mb']} MB",
+            [num(s["listings"]), s["wall_seconds"], num(round(s["listings"] / s["wall_seconds"])), mem(s["peak_rss_mb"]),
              f"{s['blocking']['hotel']['pairs_per_record']:.0f} / {s['blocking']['sightseeing']['pairs_per_record']:.0f}",
              f"{pct(s['blocking']['hotel']['blocking_recall'])} / {pct(s['blocking']['sightseeing']['blocking_recall'])}"] for s in m["scale"]]))
         add("\nThe larger runs put more hotels and attractions into the same four cities, so pairs per record grow: this is the "
@@ -223,7 +227,7 @@ def main():
     add("- Perceptual image matching, non-English titles, and feeds larger than about 106,000 listings on one small machine.")
     add("- Reviewer accuracy. The simulated reviewer answers from the hidden truth; real reviewers make mistakes, which is why every answer can be undone.")
     (ROOT / "docs").mkdir(exist_ok=True)
-    (ROOT / "docs" / "RESULTS.md").write_text("\n".join(o) + "\n")
+    (ROOT / "docs" / "RESULTS.md").write_text("\n".join(o) + "\n", encoding="utf-8", newline="\n")
     print("wrote docs/RESULTS.md,", len(o), "blocks")
 
 

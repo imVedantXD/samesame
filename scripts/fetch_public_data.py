@@ -5,6 +5,7 @@
 The files come from the DeepMatcher data release (University of Wisconsin-Madison) and are
 not redistributed in this repository. Without them the benchmark skips that section.
 """
+import argparse
 import io
 import sys
 import urllib.request
@@ -32,4 +33,6 @@ def main(out=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:2])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("out", nargs="?", help="folder to write to (default: data/external/fodors_zagats)")
+    main(ap.parse_args().out)

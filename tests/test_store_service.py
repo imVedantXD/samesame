@@ -1,6 +1,9 @@
 """The service layer: every change is a decision plus a receipt, can be undone, acts once
 per request key, and a restart reproduces exactly the same catalogue."""
+import json
 import sqlite3
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import pytest
@@ -126,3 +129,64 @@ def test_live_offers_are_looked_up_not_rematched(cat):
     assert [x["id"] for x in out["products"]] == [p["id"]]
     ranked = sum(len(v["shown"]) + len(v["dominated"]) for v in out["products"][0]["variants"])
     assert ranked == len(offers)                                                   # every live offer is placed, none lost
+
+
+class FakeRanker:
+    """Stands in for urlopen: records what was asked and answers, refuses, or declines."""
+
+    def __init__(self):
+        self.asked, self.mode = [], "up"
+
+    def __call__(self, req, timeout=None):
+        self.asked.append(req.full_url.rsplit("/", 1)[1].split("?")[0])
+        if self.mode == "down":
+            raise urllib.error.URLError("connection refused")
+        if self.mode == "declines":
+            raise urllib.error.HTTPError(req.full_url, 404, "no such product", {}, None)
+        return self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self):
+        return json.dumps({"ok": True}).encode()
+
+
+def link(monkeypatch):
+    """Only the part of the service that talks to the ranker: no store, no build."""
+    cat = Catalogue.__new__(Catalogue)
+    cat.ranker_url, cat._ranker_retry_at, cat._ranker_stale = "http://127.0.0.1:1", 0.0, False
+    fake = FakeRanker()
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    return cat, fake
+
+
+def test_an_unreachable_ranker_is_left_alone_for_a_while(monkeypatch):
+    cat, ranker = link(monkeypatch)
+    ranker.mode = "down"
+    assert cat._ranker("/healthz") is None and ranker.asked == ["healthz"]
+    for path in ("/search?q=burj", "/product?id=P1", "/healthz"):          # the Python path answers these at once
+        assert cat._ranker(path) is None
+    assert ranker.asked == ["healthz"]                                      # ...without knocking again
+    cat._ranker_retry_at, ranker.mode = 0.0, "up"                           # the wait is over and it is back
+    assert cat._ranker("/healthz") == {"ok": True}
+    ranker.mode = "declines"                                                # running, but refuses one request:
+    assert cat._ranker("/product?id=nope") is None                          # Python answers that one
+    ranker.mode = "up"
+    assert cat._ranker("/healthz") == {"ok": True}                          # and the ranker is still trusted
+
+
+def test_a_ranker_that_missed_a_snapshot_reloads_before_it_answers(monkeypatch):
+    cat, ranker = link(monkeypatch)
+    ranker.mode = "down"
+    cat._ranker_stale = cat._ranker("/reload", post=True) is None           # what publish() does
+    assert cat._ranker_stale and ranker.asked == ["reload"]
+    cat._ranker_retry_at, ranker.mode = 0.0, "up"
+    assert cat._ranker("/search?q=burj") == {"ok": True}
+    assert ranker.asked == ["reload", "reload", "search"]                   # reload first, then the question
+    assert not cat._ranker_stale
+    assert cat._ranker("/search?q=burj") == {"ok": True} and ranker.asked[-2:] == ["search", "search"]
+

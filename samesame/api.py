@@ -15,6 +15,7 @@ attributed to a reviewer, recorded as a receipt, and can require a token. A writ
 an 'Idempotency-Key' header acts once; a retry with the same key gets the first answer back.
 """
 import json
+import mimetypes
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -175,10 +176,13 @@ def metrics():
     path = ROOT / "results" / "metrics.json"
     if not path.exists():
         return JSONResponse({"missing": True, "hint": "run: python scripts/benchmark.py"}, status_code=200)
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 UI = ROOT / "ui"
+# Windows keeps its own table of file types, and on some machines it lists .js as plain text.
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
 app.mount("/static", StaticFiles(directory=UI), name="static")
 
 

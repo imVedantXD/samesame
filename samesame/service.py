@@ -4,9 +4,9 @@ It owns the store (durable), the engine (derived, in memory) and the published s
 the online ranker reads. Every write goes: engine -> decision row -> receipt -> publish.
 """
 import json
-import pickle
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -53,12 +53,13 @@ class Catalogue:
         self.lock = threading.RLock()
         self.automerge = automerge                   # kill switch: False = nothing merges without a person
         self.ranker_url = (ranker_url or "").rstrip("/") or None
+        self._ranker_retry_at, self._ranker_stale = 0.0, False
         self.snapshot_path = Path(snapshot_path) if snapshot_path else None
         model_dir = Path(model_dir or ROOT / "models")
-        self.models = {v: pickle.load(open(model_dir / f"pair_{v}.pkl", "rb")) for v in ("hotel", "sightseeing")}
+        self.models = {v: ptier.load_model(model_dir, v) for v in ("hotel", "sightseeing")}
         if not self.store.listings() and feed_dir:
             listings, problems = load_feeds(feed_dir)
-            suppliers = json.loads((Path(feed_dir).parent / "suppliers.json").read_text())
+            suppliers = json.loads((Path(feed_dir).parent / "suppliers.json").read_text(encoding="utf-8"))
             self.store.replace_listings(listings, suppliers)
             self.store.receipt("system", "ingest", str(Path(feed_dir).parent.name),
                                {"listings": len(listings), "quarantined": len(problems), "suppliers": len(suppliers)})
@@ -91,19 +92,34 @@ class Catalogue:
             self.by_id[p["id"]] = p
         if self.snapshot_path:
             tmp = self.snapshot_path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(self.snapshot))
+            tmp.write_text(json.dumps(self.snapshot), encoding="utf-8")
             tmp.replace(self.snapshot_path)                  # atomic: the ranker never sees half a file
-            self._ranker("/reload", post=True)
+            self._ranker_stale = self._ranker("/reload", post=True) is None
 
-    def _ranker(self, path, post=False):
-        """Ask the Go ranker; None means it is not running and the Python path answers."""
-        if not self.ranker_url:
+    RANKER_RETRY_S = 10.0
+
+    def _ranker(self, path, post=False, body=None, timeout=2):
+        """Ask the Go ranker; None means it did not answer and the Python path answers instead.
+
+        A ranker that cannot be reached is left alone for RANKER_RETRY_S, because a refused
+        connection is not free everywhere (about two seconds on Windows) and would otherwise be
+        paid on every request. A ranker that missed a snapshot is told to reload before it is
+        asked anything else, so it can never answer from an old catalogue."""
+        if not self.ranker_url or time.monotonic() < self._ranker_retry_at:
             return None
+        if self._ranker_stale and path != "/reload":
+            self._ranker_stale = self._ranker("/reload", post=True) is None
+            if self._ranker_stale:
+                return None
         try:
-            req = urllib.request.Request(self.ranker_url + path, method="POST" if post else "GET")
-            with urllib.request.urlopen(req, timeout=2) as r:
+            req = urllib.request.Request(self.ranker_url + path, data=body, method="POST" if post or body else "GET",
+                                         headers={"Content-Type": "application/json"} if body else {})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read())
+        except urllib.error.HTTPError:
+            return None                                      # it is running and declined this one request
         except Exception:
+            self._ranker_retry_at = time.monotonic() + self.RANKER_RETRY_S
             return None
 
     # ---- reading ---------------------------------------------------------------------------
@@ -139,17 +155,11 @@ class Catalogue:
         """The live path: rank offers that suppliers have just returned for one search."""
         body = json.dumps({"days": days, "profile": profile, "offers": offers}).encode()
         t = time.perf_counter()
-        res = None
-        if self.ranker_url:
-            try:
-                req = urllib.request.Request(self.ranker_url + "/rank", data=body, method="POST",
-                                             headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=3) as r:
-                    res = {**json.loads(r.read()), "engine": "go"}
-            except Exception:
-                res = None
+        res = self._ranker("/rank", body=body, timeout=3)
         if res is None:
             res = {**listing.rank_live(self.snapshot, offers, days, profile), "engine": "python"}
+        else:
+            res = {**res, "engine": "go"}
         res.update(ms=round((time.perf_counter() - t) * 1000, 2), offers=len(offers))
         return res
 

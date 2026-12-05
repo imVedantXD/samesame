@@ -3,9 +3,13 @@
     python -m samesame.cli build            ingest feeds (first run), match, write store + snapshot
     python -m samesame.cli build --fresh    forget the store and start again from the feeds
     python -m samesame.cli stats            what is in the store
+
+The paths default to the same environment variables as the API (SAMESAME_FEEDS, SAMESAME_DB,
+SAMESAME_SNAPSHOT), so the offline job and the service always look at the same files.
 """
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -16,9 +20,9 @@ from .store import Store
 def main():
     ap = argparse.ArgumentParser(prog="samesame", description="SameSame offline job")
     ap.add_argument("command", choices=["build", "stats"])
-    ap.add_argument("--feeds", default=str(ROOT / "data" / "demo" / "feeds"))
-    ap.add_argument("--db", default=str(ROOT / "data" / "catalog.db"))
-    ap.add_argument("--snapshot", default=str(ROOT / "data" / "catalog.json"))
+    ap.add_argument("--feeds", default=os.environ.get("SAMESAME_FEEDS", str(ROOT / "data" / "demo" / "feeds")))
+    ap.add_argument("--db", default=os.environ.get("SAMESAME_DB", str(ROOT / "data" / "catalog.db")))
+    ap.add_argument("--snapshot", default=os.environ.get("SAMESAME_SNAPSHOT", str(ROOT / "data" / "catalog.json")))
     ap.add_argument("--fresh", action="store_true", help="delete the store first")
     a = ap.parse_args()
     if a.fresh:

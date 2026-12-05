@@ -35,13 +35,13 @@ def read_feed(path):
 def load_feeds(feed_dir):
     """Read every feed listed in <feed_dir>/manifest.json into canonical listings."""
     feed_dir = Path(feed_dir)
-    manifest = json.loads((feed_dir / "manifest.json").read_text())
+    manifest = json.loads((feed_dir / "manifest.json").read_text(encoding="utf-8"))
     listings, problems = [], []
     for entry in manifest:
         if entry["adapter"] == "tbo_hotel":
             parse = lambda rec, e=entry: tbo_hotel.parse(rec, e["supplier"])        # noqa: E731
         else:
-            cfg = json.loads((CONFIG_DIR / f"{entry['config']}.json").read_text())
+            cfg = json.loads((CONFIG_DIR / f"{entry['config']}.json").read_text(encoding="utf-8"))
             parse = lambda rec, c=cfg, e=entry: fieldmap.parse(rec, c, e["supplier"], e["vertical"])  # noqa: E731
         for n, rec in enumerate(read_feed(feed_dir / entry["file"])):
             try:

@@ -1,10 +1,20 @@
-# Python 3.10+ (built and tested on 3.13)
-numpy>=2.0
-scipy>=1.13
-scikit-learn==1.6.1      # models/*.pkl are pickles of this version; re-run scripts/train.py after changing it
-rapidfuzz>=3.9
-fastapi>=0.110
-uvicorn[standard]>=0.29
-# tests only
-pytest>=8
-httpx>=0.27
+# Python 3.10 to 3.15. For each of them this file was installed into a clean environment on Linux
+# and every test was run (docs/ASSUMPTIONS.md). The upper limits are the newest versions tested.
+numpy>=2.0,<2.6
+scipy>=1.13,<1.19
+rapidfuzz>=3.9,<3.15
+fastapi>=0.110,<0.166
+uvicorn[standard]>=0.29,<0.56
+
+# Needed by the scripts, not by the service.
+# scikit-learn fits the pair models and runs the benchmark baselines. The fitted models are plain
+# numbers in models/pair_*.json, so the service never loads it. The published models were fitted
+# with 1.6.1, which exists up to Python 3.13; fitting again with another version can move a
+# result in the third decimal. (Windows on ARM has no build of 1.6.1 and goes without it there.)
+scikit-learn==1.6.1 ; python_version < "3.14" and platform_machine != "ARM64"
+scikit-learn>=1.7.2,<1.10 ; python_version >= "3.14"
+pillow>=10,<14              # the simulator draws its synthetic photos with it
+
+# Needed by the tests only.
+pytest>=8,<10
+httpx>=0.27,<1

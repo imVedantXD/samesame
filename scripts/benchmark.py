@@ -13,8 +13,6 @@ import argparse
 import csv
 import gc
 import json
-import pickle
-import resource
 import shutil
 import subprocess
 import sys
@@ -23,6 +21,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+
+try:
+    import resource                       # peak memory of this process; not available on Windows
+except ImportError:
+    resource = None
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -89,12 +92,12 @@ REVIEWER = [
 def load(path):
     path = Path(path)
     listings, problems = load_feeds(path / "feeds")
-    return (listings, json.loads((path / "truth.json").read_text()),
-            json.loads((path / "suppliers.json").read_text()), problems)
+    return (listings, json.loads((path / "truth.json").read_text(encoding="utf-8")),
+            json.loads((path / "suppliers.json").read_text(encoding="utf-8")), problems)
 
 
 def load_models():
-    return {v: pickle.load(open(ROOT / "models" / f"pair_{v}.pkl", "rb")) for v in VERTICALS}
+    return {v: ptier.load_model(ROOT / "models", v) for v in VERTICALS}
 
 
 def tkey(l):
@@ -434,12 +437,20 @@ def review_curve(L, truth, sup, models):
 
 
 # ---- cost of each stage, measured ----------------------------------------------------------
+def peak_rss_mb():
+    """Peak memory of this process in MB, or None where the platform cannot say (Windows)."""
+    if resource is None:
+        return None
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss       # kilobytes on Linux, bytes on macOS
+    return round(peak / (1024 * 1024 if sys.platform == "darwin" else 1024))
+
+
 def timing(E):
     t = dict(E.timing)
     total = sum(t.values())
     slow = max(E.group_seconds, key=E.group_seconds.get)
     return {"seconds": rnd(t, 3), "total_seconds": round(total, 2), "listings": len(E.L),
-            "listings_per_second": round(len(E.L) / total), "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024),
+            "listings_per_second": round(len(E.L) / total), "peak_rss_mb": peak_rss_mb(),
             # destinations are independent, so the largest one bounds a parallel run
             "destinations": len(E.group_seconds), "largest_destination": f"{slow[0]} / {slow[1]}",
             "largest_destination_seconds": round(E.group_seconds[slow], 2),
@@ -453,7 +464,7 @@ def online_eval(E, searches=2000):
     out_dir = WORK
     out_dir.mkdir(parents=True, exist_ok=True)
     snap = E.snapshot()
-    (out_dir / "catalog.json").write_text(json.dumps(snap))
+    (out_dir / "catalog.json").write_text(json.dumps(snap), encoding="utf-8", newline="\n")
     by_place = defaultdict(list)
     for p in snap["products"]:
         by_place[f"{p['vertical']}|{p['city']}"].append(p)
@@ -467,7 +478,7 @@ def online_eval(E, searches=2000):
         py[place] = round(float(np.median(lat)), 2)
     res = {"python_reference_p50_ms": py}
     if shutil.which("go"):
-        binary = out_dir / "samesame-ranker"
+        binary = out_dir / ("samesame-ranker.exe" if sys.platform == "win32" else "samesame-ranker")
         subprocess.run(["go", "build", "-o", str(binary), "."], cwd=ROOT / "ranker", check=True, capture_output=True)
         r = subprocess.run([str(binary), "-snapshot", str(out_dir / "catalog.json"), "-bench", str(searches)],
                            capture_output=True, text=True, check=True)
@@ -518,7 +529,7 @@ def fodors_zagats(folder):
 
     def split(name):
         pairs, y = [], []
-        for row in csv.DictReader(open(folder / f"{name}.csv")):
+        for row in csv.DictReader(open(folder / f"{name}.csv", encoding="utf-8")):
             pairs.append((pos[("A", row["ltable_id"])], pos[("B", row["rtable_id"])]))
             y.append(int(row["label"]))
         return ptier.featurize(rl, pairs, idf), np.array(y)
@@ -587,7 +598,7 @@ def main():
 
     say("[3/8] held-out cities: automatic run")
     L, truth, sup, problems = load(ROOT / "data" / "test")
-    meta = json.loads((ROOT / "data" / "test" / "meta.json").read_text())
+    meta = json.loads((ROOT / "data" / "test" / "meta.json").read_text(encoding="utf-8"))
     t0 = time.perf_counter()
     E = Engine(L, sup, models).build()
     wall = time.perf_counter() - t0
@@ -660,7 +671,7 @@ def main():
     out["baseline_settings"] = params
     out["benchmark_seconds"] = round(time.time() - t_start, 1)
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "metrics.json").write_text(json.dumps(rnd(out), indent=1))
+    (ROOT / "results" / "metrics.json").write_text(json.dumps(rnd(out), indent=1), encoding="utf-8", newline="\n")
     say(f"wrote results/metrics.json in {out['benchmark_seconds']} s")
 
 

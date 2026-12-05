@@ -82,9 +82,9 @@ def test_one_bad_record_does_not_stop_a_feed(tmp_path):
     good = dict(TBO_SAMPLE)
     broken = {"HotelName": "No code, no rooms"}
     unpriced = {**TBO_SAMPLE, "HotelCode": "2", "Rooms": [{"Name": ["Room"], "BookingCode": "2-1", "TotalFare": 0}]}
-    with gzip.open(tmp_path / "t.jsonl.gz", "wt") as fh:
+    with gzip.open(tmp_path / "t.jsonl.gz", "wt", encoding="utf-8") as fh:
         fh.write("\n".join(json.dumps(r) for r in (good, broken, unpriced)) + "\n")
-    (tmp_path / "manifest.json").write_text(json.dumps([{"file": "t.jsonl.gz", "supplier": "TBO", "vertical": "hotel", "adapter": "tbo_hotel"}]))
+    (tmp_path / "manifest.json").write_text(json.dumps([{"file": "t.jsonl.gz", "supplier": "TBO", "vertical": "hotel", "adapter": "tbo_hotel"}]), encoding="utf-8")
     listings, problems = load_feeds(tmp_path)
     assert len(listings) == 2
     assert [p[2] for p in problems] == ["no price"] or len(problems) == 1
