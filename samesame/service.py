@@ -41,6 +41,19 @@ TEACHABLE = {"sightseeing": {slot: set(vals) for slot, vals in SIGHT.items()},
                        for slot, vals in HOTEL.items() if slot != "rate_plan"}}
 
 
+def _swap(tmp, target, attempts=6):
+    """Rename `tmp` over `target`. Windows refuses this for a moment while another program has
+    the target open (the ranker reading it, a virus scanner), so a refusal is retried briefly."""
+    for n in range(attempts):
+        try:
+            tmp.replace(target)
+            return
+        except PermissionError:
+            if n == attempts - 1:
+                raise
+            time.sleep(0.05 * (n + 1))
+
+
 def _key(text):
     sup, _, code = str(text).partition("|")
     return (sup, code)
@@ -93,7 +106,7 @@ class Catalogue:
         if self.snapshot_path:
             tmp = self.snapshot_path.with_suffix(".tmp")
             tmp.write_text(json.dumps(self.snapshot), encoding="utf-8")
-            tmp.replace(self.snapshot_path)                  # atomic: the ranker never sees half a file
+            _swap(tmp, self.snapshot_path)                   # atomic: the ranker never sees half a file
             self._ranker_stale = self._ranker("/reload", post=True) is None
 
     RANKER_RETRY_S = 10.0

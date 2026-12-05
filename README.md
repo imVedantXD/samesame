@@ -41,6 +41,10 @@ The same two commands on Windows, macOS and Linux (where the command is named `p
 `run.py` builds and starts the Go ranker. Without Go the same rules run in Python and the
 header shows "Ranker: Python".
 
+If `pip` refuses to install outside a virtual environment, as many Linux and Homebrew Pythons
+do, make one first with `python3 -m venv .venv` and use `.venv/bin/python` in place of `python`
+(on Windows `.venv\Scripts\python`), starting with `.venv/bin/python -m pip install -r requirements.txt`.
+
 The first start takes about three seconds: 7,547 demo listings from six suppliers are
 ingested, matched, stored and published. The demo listens on this machine only.
 

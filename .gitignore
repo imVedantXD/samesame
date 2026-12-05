@@ -10,3 +10,5 @@ data/train/
 data/test/
 data/external/
 *.log
+.venv/
+venv/
