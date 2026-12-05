@@ -1,6 +1,6 @@
 # Demo script
 
-Five minutes, live. Start the demo before the session (`./run.sh`), open
+Five minutes, live. Start the demo before the session (`python run.py`), open
 `http://localhost:8000`, and press **Guided tour**. The yellow *Next* button, or the right-arrow
 key, moves on. Each step sets up its own screen, so you can jump back at any time.
 
@@ -50,11 +50,11 @@ version if you would rather use your own voice. Numbers in it are from the bench
 
 9. Does it work? We measured on four cities the model never saw, against three baselines tuned on the same data. A tuned fuzzy matcher prices one hotel search in four against the wrong item. SameSame: three in a thousand, and for sightseeing, none. With no human input, two thirds of searches already see the true best price. After review, that rises above ninety-four percent for hotels and ninety-eight for sightseeing. These are results on simulated feeds, and every screen says so.
 
-10. Finally, every build and every human decision leaves a receipt, chained to the one before it, so history cannot be edited quietly. That is SameSame. Match the product. Keep the difference. Explain the choice. The code, ninety-three tests, and every number shown here are in the repository. Thank you.
+10. Finally, every build and every human decision leaves a receipt, chained to the one before it, so history cannot be edited quietly. That is SameSame. Match the product. Keep the difference. Explain the choice. The code, one hundred tests, and every number shown here are in the repository. Thank you.
 
 ## If something breaks
 
-- **The page does not load.** Check the terminal. `./run.sh` again takes three seconds.
+- **The page does not load.** Check the terminal. `python run.py` again takes a few seconds.
 - **The Go ranker is missing.** The demo runs on the Python path. Nothing else changes.
 - **No network at the venue.** The demo needs none: fonts and scripts are local.
 - **The laptop fails.** Play the demo video; it shows the same ten steps on the same build.
@@ -64,8 +64,8 @@ version if you would rather use your own voice. Numbers in it are from the bench
 ## After step 8, reset
 
 The demo keeps reviewer decisions in `data/catalog.db`. To start clean before the next audience:
-press *Undo last decision* until it is greyed out, or stop the demo and run
-`python -m samesame.cli build --fresh`.
+press *Undo last decision* until it is greyed out, or stop the demo and start it with
+`python run.py --fresh`.
 
 ## Things a judge may ask you to do live
 
@@ -73,4 +73,4 @@ press *Undo last decision* until it is greyed out, or stop the demo and run
 - *"Change the travel date."* "Tomorrow" closes most free-cancellation windows; the order changes and the reasons change with it.
 - *"Change the buyer."* Price first, balanced, flexible: the penalties are stated in `samesame/rank.py`.
 - *"Show me a wrong one."* Proof page, hotels: the wrong pairs come from listings where the supplier dropped the distinguishing word. Say that plainly.
-- *"Turn the model off."* `SAMESAME_AUTOMERGE=0 ./run.sh`: nothing merges without a person.
+- *"Turn the model off."* `python run.py --no-automerge`: nothing merges without a person.

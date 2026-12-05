@@ -127,7 +127,7 @@ receipt carrying the hash of the previous one; a test edits the log and the chec
 We did not build accounts and roles.
 
 **Is it tested?**
-93 tests: each tier, the adapters, the whole pipeline against the simulator's truth, the store
+100 tests: each tier, the adapters, the whole pipeline against the simulator's truth, the store
 including tamper detection and restart, the API, and Go-versus-Python parity.
 
 **Did you use AI to build this?**

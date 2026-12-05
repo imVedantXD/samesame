@@ -57,6 +57,11 @@ Stated so that a reader can judge the results, and so that we do not defend what
 ## Limits you should know before you rely on this
 
 - Largest run: about 106,000 listings on a 2-CPU, 2 GB machine. Nothing larger was tested.
+- Environments. The requirements were installed into a clean environment and all 100 tests run
+  on Linux (x86-64) with Python 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15; all six built the same demo
+  catalogue, byte for byte. For Windows and macOS we checked that every dependency has a
+  ready-made build for those Python versions, so nothing has to be compiled, and the code avoids
+  what differs there (text encodings, file types, process handling). It was not run on either.
 - Dense destinations cost more than linearly, because candidate pairs per record grow
   (`docs/RESULTS.md`, section 8).
 - The PostgreSQL port is described, not run.

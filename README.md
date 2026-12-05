@@ -6,7 +6,7 @@ Prototype for VoyageHack 4.0 (TBO.com), problem statement *Multi Supplier Optimi
 both Sightseeing and Hotels. Team Infinite Innovators: Vedant Pandey, Siddhant Pandey.
 
 > **What this is.** Working software: ingest, matching, ranking service, review desk, audit log,
-> web demo, 93 tests and a reproducible benchmark.
+> web demo, 100 tests and a reproducible benchmark.
 > **What the data is.** Simulated supplier feeds with known truth. There is no TBO data here.
 > Every number below was measured on four cities the model never saw, and is labelled as such.
 
@@ -31,21 +31,25 @@ No language model is called anywhere.
 ## Run it
 
 ```bash
-pip install -r requirements.txt      # Python 3.10+
-./run.sh                             # builds the catalogue, starts the ranker and the web demo
+pip install -r requirements.txt      # Python 3.10 to 3.15
+python run.py                        # builds the catalogue, starts the ranker and the web demo
 # open http://localhost:8000 and press "Guided tour"
 ```
 
-`run.sh` uses Go 1.22+ for the ranker if it is installed. Without Go the same rules run in
-Python and the header shows "Ranker: Python". On Windows, or without bash:
-
-```bash
-python -m samesame.cli build
-python -m uvicorn samesame.api:app --port 8000
-```
+The same two commands on Windows, macOS and Linux (where the command is named `py` or
+`python3`, use that; `./run.sh` is a shortcut for the second). If Go 1.22+ is installed,
+`run.py` builds and starts the Go ranker. Without Go the same rules run in Python and the
+header shows "Ranker: Python".
 
 The first start takes about three seconds: 7,547 demo listings from six suppliers are
-ingested, matched, stored and published.
+ingested, matched, stored and published. The demo listens on this machine only.
+
+| Option | Effect |
+|---|---|
+| `--port 9000` | Another port |
+| `--host 0.0.0.0` | Reachable from other machines |
+| `--fresh` | Forget earlier reviewer decisions and start from the feeds |
+| `--no-automerge` | The kill switch: nothing merges without a person |
 
 ## What you will see
 
@@ -121,17 +125,21 @@ the data model, failure behaviour and the PostgreSQL notes are in
 | `ranker/` | The online ranker in Go, standard library only |
 | `ui/` | The web demo: no framework, no build step, no third-party requests |
 | `scripts/` | `simulate.py`, `train.py`, `benchmark.py`, `report.py`, `reproduce.sh` |
-| `tests/` | 93 tests, including Go-versus-Python parity |
+| `tests/` | 100 tests, including Go-versus-Python parity |
+| `run.py` | One command to start everything, on any system |
 | `data/demo/` | Demo feeds (Dubai, Singapore) |
-| `models/` | The two pair models and their training report |
+| `models/` | The two pair models as plain JSON (200 small trees each), and their training report |
 | `results/metrics.json` | Every measured number |
 | `docs/` | Architecture, results, scaling and cost, business case, data rules, assumptions, Q&A, demo script |
 
 ## Test it
 
 ```bash
-python -m pytest tests -q            # 93 tests, about a minute
+python -m pytest tests -q            # 100 tests, about a minute
 ```
+
+Three of them need Go, one needs scikit-learn and one needs a POSIX shell signal; where those
+are missing they are skipped and the summary line says so.
 
 The tests cover each tier, the adapters, the whole pipeline against the simulator's truth, the
 store (tamper detection, undo, restart), the HTTP API (validation, token, request keys) and
@@ -168,6 +176,8 @@ switch: nothing merges without a person.
 - The TBO hotel adapter follows the public API documentation and has not been run against live responses. The sightseeing feed shape is assumed.
 - English only. Photos are identifiers, so image de-duplication is exact, not perceptual.
 - Largest run: 106,320 listings on a 2-CPU, 2 GB machine.
+- Run on Linux only, on Python 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15. For Windows and macOS every
+  dependency has a ready-made build for those Python versions, but the software was not run there.
 - The PostgreSQL port is described, not run. No accounts or roles.
 
 More in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md).

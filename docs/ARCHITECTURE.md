@@ -47,7 +47,7 @@ every search. The two only share a file.
 | `samesame/adapters/` | Ingest. `tbo_hotel.py` for the hotel shape in TBO's public API docs; `fieldmap.py` reads any JSON feed from a config in `configs/` | A new supplier is a JSON file, not code |
 | `samesame/text.py`, `lexicon.py` | Normalisation, currency, slot vocabularies | The only place where domain words live |
 | `samesame/signature.py` | Splits one listing into P, V and O slots, keeping the words that prove each fact | Version `pvo-rules-1.1` |
-| `samesame/ptier.py` | Blocking, pair features, gradient-boosted model, thresholds, constrained clustering | Version `pair-gbdt-1.1` |
+| `samesame/ptier.py` | Blocking, pair features, gradient-boosted model, thresholds, constrained clustering | Version `pair-gbdt-1.1`. The fitted model is stored as plain JSON and evaluated with numpy |
 | `samesame/vtier.py` | Slot-by-slot comparison and variant states | |
 | `samesame/rank.py`, `listing.py` | Offer ranking and the listing page: the reference implementation | |
 | `samesame/enrich.py` | Merged record with a source per field; photo de-duplication | |
@@ -55,10 +55,11 @@ every search. The two only share a file.
 | `samesame/store.py` | SQLite store; hash-chained receipts | Schema is plain SQL |
 | `samesame/service.py`, `api.py` | Service layer and HTTP API | Writes are validated, attributed, idempotent |
 | `samesame/cli.py` | `python -m samesame.cli build` | The offline job as a command |
+| `run.py` | Starts the offline job, the Go ranker and the API together | The same command on Windows, macOS and Linux |
 | `ranker/main.go` | The online ranker | Go standard library only, about 700 lines |
 | `ui/` | Web demo: search, product, why-sheet, review desk, proof, audit | No framework, no build step, no network calls to third parties |
 | `scripts/` | `simulate.py`, `train.py`, `benchmark.py`, `report.py` | Everything in `docs/RESULTS.md` comes from these |
-| `tests/` | 93 tests | Includes Go-versus-Python parity |
+| `tests/` | 100 tests | Includes Go-versus-Python parity |
 
 ## 3. The offline job
 
@@ -94,7 +95,11 @@ slot set to unknown. A word in a title that the vocabulary has never seen is kep
 2. *Features.* 21 numbers per pair: weighted name overlap, typo-tolerant token overlap, distance,
    address overlap, category, star difference, and a conflict flag for property-type words
    ("Hotel" versus "Hotel Apartments").
-3. *Score.* A gradient-boosted model per vertical gives a score between 0 and 1.
+3. *Score.* A gradient-boosted model per vertical gives a score between 0 and 1. It is fitted
+   with scikit-learn and saved as plain numbers (`models/pair_*.json`: 200 small trees and a
+   calibration table), which the service evaluates with numpy. So the service does not depend
+   on one scikit-learn version, and the file carries 64 real pairs with their expected scores
+   that are checked every time it is loaded.
 4. *Thresholds.* Three cut-offs are chosen on scores from city-held-out cross-fitting, as
    Clopper–Pearson 95% bounds on an error budget: merge above `t_high` (at most 1% wrong
    merges), ask a person between `t_low` and `t_high`, and never chain through a pair below
@@ -208,7 +213,7 @@ run; only the SQLite store is tested.
 | A title contains an unknown phrase | The option is not compared; a question is raised |
 | A listing contradicts itself | The slot becomes unknown; a question is raised |
 | The labelled data cannot prove the error budget | Nothing merges automatically |
-| The Go ranker is down | The API ranks with the Python reference; the UI shows "Ranker: Python" |
+| The Go ranker is down | The API ranks with the Python reference; the UI shows "Ranker: Python". It is tried again after ten seconds, and reloads the snapshot before it answers again |
 | A live offer is not in the catalogue | Returned under `unmatched`, not dropped and not guessed |
 | The browser retries a write | The request key returns the first answer; nothing happens twice |
 | A reviewer makes a mistake | Undo; the receipt stays |
