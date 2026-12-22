@@ -10,7 +10,7 @@ both Sightseeing and Hotels. Team Infinite Innovators: Vedant Pandey, Siddhant P
 > **What the data is.** Simulated supplier feeds with known truth. There is no TBO data here.
 > Every number below was measured on four cities the model never saw, and is labelled as such.
 
-**Demo video (4 min) and slides:** *[Team: paste the two links here after uploading.]*
+**Demo video (4 min) and slides:** submitted together with this code.
 The script of the video, and of a live demo, is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## The idea in one minute
@@ -192,9 +192,9 @@ Python (scikit-learn, NumPy, SciPy, RapidFuzz, FastAPI), Go, SQLite, plain HTML/
 
 **AI assistance.** This prototype was built with an AI coding agent in Arena.ai's Agent Mode.
 Arena does not disclose which model serves a session, so we cannot name one. The team set the
-direction, reviewed the output and is responsible for it. *[Team: add any other AI tools you
-used.]* The product itself calls no AI service at run time: the matcher is a gradient-boosted
-model trained locally, plus explicit rules.
+direction, reviewed the output and is responsible for it. The product itself calls no AI
+service at run time: the matcher is a gradient-boosted model trained locally, plus explicit
+rules.
 
 ## Licence
 

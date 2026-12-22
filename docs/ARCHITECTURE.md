@@ -20,15 +20,15 @@ person.
 ```
  supplier feeds (6 shapes)                OFFLINE, per destination                    ONLINE, per search
 ┌───────────────────────┐   ┌──────────────────────────────────────────────┐   ┌──────────────────────────┐
-│ TBO-shaped hotel JSON │   │ adapters → canonical listing → validate       │   │ Go ranker (stdlib only)  │
-│ flat JSON, nested JSON│──▶│   └ bad rows are quarantined with a reason    │   │  reads one snapshot file │
-│ gz, 4 currencies      │   │ signature: P slots | V slots | O terms        │   │  /search  listing page   │
-└───────────────────────┘   │ P: block → 21 pair features → GBDT score      │   │  /product product page   │
-                            │    → merge / ask / keep apart → clusters      │   │  /rank    live offers    │
-        reviewers           │ V: slot logic inside each product             │   └────────────▲─────────────┘
-┌───────────────────────┐   │ enrich: merged record + photo de-duplication  │                │ atomic rename
-│ teach a phrase        │   │ review queue: what could not be proven        │   ┌────────────┴─────────────┐
-│ state a supplier habit│──▶│                                               │──▶│ snapshot (catalog.json)  │
+│ TBO-shaped hotel JSON │   │ adapters → canonical listing → validate      │   │ Go ranker (stdlib only)  │
+│ flat JSON, nested JSON│──▶│   └ bad rows are quarantined with a reason   │   │  reads one snapshot file │
+│ gz, 4 currencies      │   │ signature: P slots | V slots | O terms       │   │  /search  listing page   │
+└───────────────────────┘   │ P: block → 21 pair features → GBDT score     │   │  /product product page   │
+                            │    → merge / ask / keep apart → clusters     │   │  /rank    live offers    │
+        reviewers           │ V: slot logic inside each product            │   └────────────▲─────────────┘
+┌───────────────────────┐   │ enrich: merged record + photo de-duplication │                │ atomic rename
+│ teach a phrase        │   │ review queue: what could not be proven       │   ┌────────────┴─────────────┐
+│ state a supplier habit│──▶│                                              │──▶│ snapshot (catalog.json)  │
 │ answer one item, undo │   └───────────────────────┬──────────────────────┘   └──────────────────────────┘
 └───────────────────────┘                           ▼
                             ┌──────────────────────────────────────────────┐   ┌──────────────────────────┐
