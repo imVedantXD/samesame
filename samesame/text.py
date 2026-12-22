@@ -16,9 +16,12 @@ FX_TO_USD = {"USD": 1.0, "AED": 0.2723, "EUR": 1.08, "INR": 0.012, "SGD": 0.74, 
              "GBP": 1.27}
 
 
+_APOSTROPHES = str.maketrans("\u2019\u2018\u02bc\u00b4", "''''")       # typographic apostrophes -> the plain one
+
+
 def clean(s):
     """'L124/125 — Sky & Dinner' -> 'l124 125 sky and dinner'."""
-    s = unicodedata.normalize("NFKD", s or "")
+    s = unicodedata.normalize("NFKD", (s or "").translate(_APOSTROPHES))
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
     s = s.replace("&", " and ").replace("'", "")
     s = _KEEP.sub(" ", s)

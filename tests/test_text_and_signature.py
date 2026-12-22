@@ -11,6 +11,9 @@ def test_clean_keeps_what_matters():
     assert clean("L124/125 — Sky & Dinner") == "l124 125 sky and dinner"
     assert clean("Mövenpick  Hôtel") == "movenpick hotel"
     assert clean("2.5 hrs.") == "2.5 hrs"
+    # an apostrophe joins its word whichever way it was typed (found on real names, RESULTS section 11)
+    assert clean("L'Antoine") == clean("L\u2019Antoine") == clean("L\u2018Antoine") == clean("L\u00b4Antoine") == "lantoine"
+    assert clean("Queen\u2019s Park") == clean("Queen's Park") == "queens park"
 
 
 @pytest.mark.parametrize("text,hours,understood", [
