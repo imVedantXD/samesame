@@ -33,6 +33,97 @@ def prf(x):
     return [pct(x["precision"]), pct(x["recall"]), f"{x['f1']:.3f}"]
 
 
+def one(rows, what, **equal):
+    """The row of a results list that an example in the text quotes. The report stops if it is gone."""
+    for r in rows:
+        if all(r.get(k) == v for k, v in equal.items()):
+            return r
+    raise SystemExit(f"report.py: section 11 quotes {what}, which is no longer in results/real_places.json")
+
+
+def real_places(r, add):
+    """Section 11: the product tier on OpenStreetMap and Wikidata (scripts/real_places.py)."""
+    snap, rep, data = r["snapshot"], r["report"], r["data"]
+    wrong, missed, plain = r["wrong_merges"], r["missed"], r["identical_name_and_place"]
+    h, s = rep["hotel"]["samesame_as_shipped"], rep["sightseeing"]["samesame_as_shipped"]
+    records = {src: sum(data[v]["report"][f"{src}_records"] for v, _ in V) for src in ("openstreetmap", "wikidata")}
+    add("## 11. Real hotels and attractions\n")
+    add("OpenStreetMap and Wikidata describe the same places independently, and many OpenStreetMap objects carry a `wikidata` tag "
+        "that names their Wikidata item. Here the two sources stand in for two suppliers and the tag is the truth: "
+        f"{num(snap['openstreetmap']['objects'])} OpenStreetMap objects and {num(snap['wikidata']['items'])} Wikidata items in the "
+        f"simulator's fourteen cities, downloaded on {snap['fetched_at'][:10]} and stored in `data/open/`. The matcher gets a name, a "
+        "position and, where the source has them, a category, a star rating and an address. It never gets the tag. Every record goes "
+        "through the same pipeline as a supplier listing, **with the models as shipped: fitted on simulated feeds, never shown a real "
+        f"name.** All numbers are from the four held-out cities ({', '.join(r['cities']['report'])}): {num(records['openstreetmap'])} "
+        f"OpenStreetMap and {num(records['wikidata'])} Wikidata records. Only pairs of one OpenStreetMap and one Wikidata record count.\n")
+    systems = (("identical_name", "Identical name"), ("fuzzy_name_and_distance", "Fuzzy name and distance, tuned on real names"),
+               ("samesame_as_shipped", "**SameSame as shipped**"))
+    add(table(["Vertical", "Known pairs", "System", "Precision", "Recall", "F1", "Merges against the tag"], [
+        [name, num(data[v]["report"]["true_pairs"]), label, *prf(rep[v][key]), rep[v][key]["wrong"]]
+        for v, name in V for key, label in systems], text=3))
+    add("")
+    same = {v: data[v]["report"]["true_pairs_with_identical_name"] / data[v]["report"]["true_pairs"] for v, _ in V}
+    f1 = {v: (rep[v]["samesame_as_shipped"]["f1"], rep[v]["fuzzy_name_and_distance"]["f1"]) for v, _ in V}
+    if not (f1["hotel"][0] > f1["hotel"][1] and f1["sightseeing"][0] < f1["sightseeing"][1]):
+        raise SystemExit("report.py: the comparison with the fuzzy rule in section 11 has changed; rewrite the sentence")
+    add(f"- **The models carry over to real names.** The two names of a known pair are identical (after cleaning) in only "
+        f"{pct(same['hotel'])} of the hotel pairs and {pct(same['sightseeing'])} of the sightseeing pairs. SameSame finds "
+        f"{pct(h['recall'])} and {pct(s['recall'])} of the pairs without ever having seen a real name. The fuzzy rule in the table "
+        f"was tuned on the real names of the other ten cities. SameSame is ahead of it on hotels (F1 {f1['hotel'][0]:.3f} against "
+        f"{f1['hotel'][1]:.3f}) and slightly behind it on sightseeing ({f1['sightseeing'][0]:.3f} against {f1['sightseeing'][1]:.3f}).")
+    ex = one(wrong["hotel"], "the Fairmont Dubai example", openstreetmap="Fairmont Dubai", merged_with="Fairmont Dubai", tagged_as="Fairmont Dubai")
+    ph, ps = plain["hotel"]["report"], plain["sightseeing"]["report"]
+    add(f"- **Precision against the tag is a lower bound.** Wikidata often holds a second item for the same place (the building, "
+        f"the brand, an older entry), and the tag can name only one of them. Take the plainest evidence there is, an identical name "
+        f"at most {ph['within_metres']} m away: the tag says \"different\" for {ph['tag_says_different']} of {ph['pairs']} such hotel "
+        f"pairs and {ps['tag_says_different']} of {ps['pairs']} such sightseeing pairs. Example: 'Fairmont Dubai' was merged with an "
+        f"item called 'Fairmont Dubai' {ex['metres_apart']} m away, while the tag names a second item called 'Fairmont Dubai'. All "
+        f"{h['wrong']} hotel merges and {s['wrong']} sightseeing merges against the tag are listed in `results/real_places.json` "
+        f"with both names, the distance and the ids, for anyone to check.")
+    a = one(wrong["hotel"], "the Odéon example", openstreetmap="Odéon Hotel", merged_with="Hotel Odeon Saint-Germain")
+    b = one(wrong["hotel"], "the Odéon example", openstreetmap="Hôtel Odéon Saint-Germain", merged_with="Odeon Hotel")
+    if a["ids"][1] != b["ids"][2] or b["ids"][1] != a["ids"][2]:
+        raise SystemExit("report.py: the two Odéon hotels are no longer joined to each other's items")
+    rodin = one(wrong["sightseeing"], "the Musée Rodin example", openstreetmap="Musée Rodin", merged_with="Musée Rodin")
+    if rodin["metres_apart"] < 5000:
+        raise SystemExit("report.py: the Musée Rodin example has changed")
+    add(f"- **Real mistakes are among them.** Two neighbouring Paris hotels, 'Odéon Hotel' and 'Hôtel Odéon Saint-Germain', became "
+        f"one product. For attractions the shipped model tolerates too much distance: one 'Musée Rodin' was merged with the museum's "
+        f"other site, {rodin['metres_apart'] / 1000:.1f} km away. In the simulated tour feeds a supplier's coordinates are a meeting "
+        f"point and can be kilometres off, so the model learned to trust the name. A museum does not move: this is what a refit on "
+        f"real labels has to correct.")
+    paris = sum(x["city"] == "Paris" for x in missed["sightseeing"]["list"])
+    one(missed["sightseeing"]["list"], "the Orangerie example", openstreetmap="Orangerie Museum", wikidata="Musée de l'Orangerie")
+    one(missed["hotel"]["list"], "the Novotel example", openstreetmap="Novotel", wikidata="Novotel Paris Créteil Le Lac")
+    if one(missed["hotel"]["list"], "the Marco Polo example", openstreetmap="MarcoPolo Hotel", wikidata="Marco Polo Hotel")["score"] is not None:
+        raise SystemExit("report.py: the Marco Polo pair is compared now; rewrite the sentence")
+    add(f"- **What it misses.** {paris} of the {missed['sightseeing']['pairs']} missed sightseeing pairs are in Paris, most of them "
+        f"a French name on one side and an English one on the other ('Musée de l'Orangerie', 'Orangerie Museum'): SameSame does not "
+        f"translate. Missed hotels are mostly a short name against a long one ('Novotel' for 'Novotel Paris Créteil Le Lac') or a "
+        f"hotel that changed its name. {missed['hotel']['never_compared']} hotel pairs were never compared, because the two names "
+        f"share no word that blocking can use ('MarcoPolo Hotel', 'Marco Polo Hotel').")
+    add("- **One bug found and fixed.** The cleaner dropped a plain apostrophe but turned a typographic one into a space, so "
+        "'L'Antoine' and 'L’Antoine' were different words. The fix moved no row of this table by more than one pair. No simulated "
+        "feed contains the character, so sections 1 to 10 are unchanged.")
+    refit, pf = r.get("refit_on_tag_labels"), plain["hotel"]["fit"]
+    if refit and not any(refit[v]["merges_automatically"] for v, _ in V):
+        add(f"- **Fitting on the tag.** We also fitted the pair model on the tagged pairs of the other ten cities, with the usual "
+            f"{pct(refit['hotel']['false_merge_budget'], 0)} false-merge budget. It then merges nothing by itself. The tag contradicts "
+            f"even the surest pairs more often than that ({pf['tag_says_different']} of {pf['pairs']} identical-name hotel pairs within "
+            f"{pf['within_metres']} m in those cities), so no threshold can be proven. As in section 10, SameSame asks instead of "
+            f"promising, and the labels turn out to need the same scrutiny as the model.")
+    elif refit:
+        raise SystemExit("report.py: the refit on tag labels merges automatically now; write its result into section 11")
+    lo = r["left_out"]
+    add(f"- **Limits.** Neither source has rooms, tour options or prices, so this checks the product level only. Only objects "
+        f"that carry the tag take part, which favours well-known places. Both sources are edited by volunteers who can see each "
+        f"other, so names agree more often than two suppliers' names would. Records whose name has no Latin letters "
+        f"({sum(n for k, n in lo.items() if k.startswith('openstreetmap'))} OpenStreetMap objects) or no English label "
+        f"({sum(n for k, n in lo.items() if k.startswith('wikidata'))} Wikidata items) are left out.")
+    add(f"\nReproduce with `python scripts/real_places.py` (about a minute; `fetch` downloads a new snapshot). Data: "
+        f"© OpenStreetMap contributors (ODbL) and Wikidata (CC0), see `data/open/README.md`.\n")
+
+
 def main():
     m = json.loads((ROOT / "results" / "metrics.json").read_text(encoding="utf-8"))
     ts, perf = m["test_set"], m["performance"]
@@ -40,7 +131,8 @@ def main():
     add = o.append
     add("# Results\n")
     add(f"Generated by `scripts/report.py` from `results/metrics.json` (benchmark run {m['generated_at']}, "
-        f"{m['benchmark_seconds']:.0f} s on a 2-CPU, 2 GB machine). Do not edit by hand.\n")
+        f"{m['benchmark_seconds']:.0f} s on a 2-CPU, 2 GB machine) and, for section 11, `results/real_places.json`. "
+        f"Do not edit by hand.\n")
     add("## What these numbers are\n")
     add(f"- **Data.** {m['data']} The simulator knows the true product and variant of every listing; the matcher never sees that.")
     add(f"- **Protocol.** {m['protocol']} The held-out cities are {', '.join(ts['cities'])}: "
@@ -220,6 +312,10 @@ def main():
         add("\nTwo things follow. The features separate real names and addresses well. And a tight error budget cannot be *proven* "
             "from a small label set, in which case SameSame asks instead of merging. This is a small and comparatively easy public "
             "benchmark: it is evidence that the product tier is not tied to the simulator, not a claim of state of the art.\n")
+
+    rp_file = ROOT / "results" / "real_places.json"
+    if rp_file.exists():
+        real_places(json.loads(rp_file.read_text(encoding="utf-8")), add)
 
     add("## What these results do not show\n")
     add("- Behaviour on TBO's real feeds. The simulator's wording, error rates and supplier habits are our assumptions, described in `docs/ASSUMPTIONS.md`.")

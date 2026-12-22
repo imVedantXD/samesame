@@ -1,0 +1,1947 @@
+{
+ "protocol": "Two open sources stand in for two suppliers. Truth is the wikidata tag on the OpenStreetMap object; the matcher never gets it. Only pairs of one OpenStreetMap and one Wikidata record are counted. Everything that is fitted or tuned uses the ten training cities of the simulator; every number under 'report' comes from its four held-out cities.",
+ "snapshot": {
+  "fetched_at": "2026-12-22 15:44 UTC",
+  "area": "a square of 0.18 degrees of latitude (about 20 km) around each city centre",
+  "boxes_south_west_north_east": {
+   "Dubai": [
+    25.1148,
+    55.17133,
+    25.2948,
+    55.37027
+   ],
+   "Singapore": [
+    1.2621,
+    103.72977,
+    1.4421,
+    103.90983
+   ],
+   "Paris": [
+    48.7666,
+    2.21541,
+    48.9466,
+    2.48899
+   ],
+   "Bangkok": [
+    13.6663,
+    100.40914,
+    13.8463,
+    100.59446
+   ],
+   "London": [
+    51.4174,
+    -0.2724,
+    51.5974,
+    0.0168
+   ],
+   "Rome": [
+    41.8128,
+    12.37548,
+    41.9928,
+    12.61732
+   ],
+   "Barcelona": [
+    41.2951,
+    2.05345,
+    41.4751,
+    2.29335
+   ],
+   "Istanbul": [
+    40.9182,
+    28.85913,
+    41.0982,
+    29.09767
+   ],
+   "Amsterdam": [
+    52.2776,
+    4.7567,
+    52.4576,
+    5.0515
+   ],
+   "New York": [
+    40.6228,
+    -74.12474,
+    40.8028,
+    -73.88726
+   ],
+   "Tokyo": [
+    35.5862,
+    139.53951,
+    35.7662,
+    139.76109
+   ],
+   "Hong Kong": [
+    22.2293,
+    114.07211,
+    22.4093,
+    114.26669
+   ],
+   "Kuala Lumpur": [
+    3.049,
+    101.59676,
+    3.229,
+    101.77704
+   ],
+   "Phuket": [
+    7.7904,
+    98.30144,
+    7.9704,
+    98.48316
+   ]
+  },
+  "openstreetmap": {
+   "server": "Overpass API (public servers)",
+   "objects": 3809,
+   "selection": "tourism = hotel, hostel, guest_house, motel, apartment, attraction, museum, gallery, viewpoint, zoo, aquarium, theme_park; with a name and a wikidata tag",
+   "truth": "wikidata_tag is the tag as written; wikidata is the item it leads to today (17 tags name an item that Wikidata has merged into another one and are followed through the redirect)"
+  },
+  "wikidata": {
+   "server": "Wikidata Query Service",
+   "items": 10572,
+   "selection": "in_class = true: instance of (or of a subclass of) the classes below, inside the box; these are the Wikidata side of the test. in_class = false: other items that an OpenStreetMap object above points at; the matcher never gets them, they only name the tagged item in the list of wrong merges",
+   "classes": {
+    "hotel": {
+     "Q27686": "hotel"
+    },
+    "sightseeing": {
+     "Q33506": "museum",
+     "Q570116": "tourist attraction",
+     "Q194195": "amusement park",
+     "Q43501": "zoo",
+     "Q2281788": "public aquarium",
+     "Q1007870": "art gallery",
+     "Q16560": "palace",
+     "Q23413": "castle"
+    }
+   }
+  }
+ },
+ "cities": {
+  "fit": [
+   "London",
+   "Rome",
+   "Barcelona",
+   "Istanbul",
+   "Amsterdam",
+   "New York",
+   "Tokyo",
+   "Hong Kong",
+   "Kuala Lumpur",
+   "Phuket"
+  ],
+  "report": [
+   "Dubai",
+   "Singapore",
+   "Paris",
+   "Bangkok"
+  ]
+ },
+ "left_out": {
+  "openstreetmap_hotel_name_without_latin_letters": 3,
+  "openstreetmap_sightseeing_name_without_latin_letters": 7,
+  "wikidata_hotel_without_english_label": 44,
+  "wikidata_sightseeing_without_english_label": 209
+ },
+ "data": {
+  "hotel": {
+   "fit": {
+    "openstreetmap_records": 1276,
+    "wikidata_records": 4388,
+    "true_pairs": 1182,
+    "true_pairs_with_identical_name": 695,
+    "openstreetmap_records_without_partner": 94,
+    "wikidata_records_without_partner": 3208
+   },
+   "report": {
+    "openstreetmap_records": 709,
+    "wikidata_records": 2308,
+    "true_pairs": 674,
+    "true_pairs_with_identical_name": 382,
+    "openstreetmap_records_without_partner": 35,
+    "wikidata_records_without_partner": 1640,
+    "true_pairs_compared": 665
+   }
+  },
+  "sightseeing": {
+   "fit": {
+    "openstreetmap_records": 1396,
+    "wikidata_records": 2136,
+    "true_pairs": 757,
+    "true_pairs_with_identical_name": 471,
+    "openstreetmap_records_without_partner": 639,
+    "wikidata_records_without_partner": 1397
+   },
+   "report": {
+    "openstreetmap_records": 418,
+    "wikidata_records": 558,
+    "true_pairs": 201,
+    "true_pairs_with_identical_name": 121,
+    "openstreetmap_records_without_partner": 217,
+    "wikidata_records_without_partner": 358,
+    "true_pairs_compared": 190
+   }
+  }
+ },
+ "identical_name_and_place": {
+  "hotel": {
+   "fit": {
+    "pairs": 660,
+    "tag_says_different": 27,
+    "within_metres": 50
+   },
+   "report": {
+    "pairs": 350,
+    "tag_says_different": 10,
+    "within_metres": 50
+   }
+  },
+  "sightseeing": {
+   "fit": {
+    "pairs": 413,
+    "tag_says_different": 14,
+    "within_metres": 50
+   },
+   "report": {
+    "pairs": 100,
+    "tag_says_different": 3,
+    "within_metres": 50
+   }
+  }
+ },
+ "report": {
+  "hotel": {
+   "identical_name": {
+    "true_pairs": 674,
+    "merged_pairs": 395,
+    "correct": 382,
+    "wrong": 13,
+    "precision": 0.967089,
+    "recall": 0.566766,
+    "f1": 0.714687
+   },
+   "samesame_as_shipped": {
+    "true_pairs": 674,
+    "merged_pairs": 679,
+    "correct": 630,
+    "wrong": 49,
+    "precision": 0.927835,
+    "recall": 0.934718,
+    "f1": 0.931264,
+    "sent_to_a_person": 31,
+    "true_pairs_sent_to_a_person": 2,
+    "merge_from_score": 0.667048,
+    "ask_from_score": 0.667047
+   },
+   "fuzzy_name_and_distance": {
+    "true_pairs": 674,
+    "merged_pairs": 670,
+    "correct": 609,
+    "wrong": 61,
+    "precision": 0.908955,
+    "recall": 0.903561,
+    "f1": 0.90625,
+    "name_similarity_from": 90,
+    "within_km": 0.1,
+    "f1_on_training_cities": 0.905938
+   }
+  },
+  "sightseeing": {
+   "identical_name": {
+    "true_pairs": 201,
+    "merged_pairs": 126,
+    "correct": 121,
+    "wrong": 5,
+    "precision": 0.960317,
+    "recall": 0.60199,
+    "f1": 0.740061
+   },
+   "samesame_as_shipped": {
+    "true_pairs": 201,
+    "merged_pairs": 164,
+    "correct": 147,
+    "wrong": 17,
+    "precision": 0.896341,
+    "recall": 0.731343,
+    "f1": 0.805479,
+    "sent_to_a_person": 16,
+    "true_pairs_sent_to_a_person": 1,
+    "merge_from_score": 0.944151,
+    "ask_from_score": 0.647721
+   },
+   "fuzzy_name_and_distance": {
+    "true_pairs": 201,
+    "merged_pairs": 170,
+    "correct": 153,
+    "wrong": 17,
+    "precision": 0.9,
+    "recall": 0.761194,
+    "f1": 0.824798,
+    "name_similarity_from": 85,
+    "within_km": 0.25,
+    "f1_on_training_cities": 0.857143
+   }
+  }
+ },
+ "by_city": {
+  "hotel": {
+   "Bangkok": {
+    "true_pairs": 22,
+    "merged_pairs": 24,
+    "correct": 19,
+    "wrong": 5,
+    "precision": 0.791667,
+    "recall": 0.863636,
+    "f1": 0.826087
+   },
+   "Dubai": {
+    "true_pairs": 164,
+    "merged_pairs": 159,
+    "correct": 153,
+    "wrong": 6,
+    "precision": 0.962264,
+    "recall": 0.932927,
+    "f1": 0.947368
+   },
+   "Paris": {
+    "true_pairs": 412,
+    "merged_pairs": 413,
+    "correct": 390,
+    "wrong": 23,
+    "precision": 0.94431,
+    "recall": 0.946602,
+    "f1": 0.945455
+   },
+   "Singapore": {
+    "true_pairs": 76,
+    "merged_pairs": 83,
+    "correct": 68,
+    "wrong": 15,
+    "precision": 0.819277,
+    "recall": 0.894737,
+    "f1": 0.855346
+   }
+  },
+  "sightseeing": {
+   "Bangkok": {
+    "true_pairs": 37,
+    "merged_pairs": 34,
+    "correct": 32,
+    "wrong": 2,
+    "precision": 0.941176,
+    "recall": 0.864865,
+    "f1": 0.901408
+   },
+   "Dubai": {
+    "true_pairs": 12,
+    "merged_pairs": 10,
+    "correct": 9,
+    "wrong": 1,
+    "precision": 0.9,
+    "recall": 0.75,
+    "f1": 0.818182
+   },
+   "Paris": {
+    "true_pairs": 132,
+    "merged_pairs": 100,
+    "correct": 88,
+    "wrong": 12,
+    "precision": 0.88,
+    "recall": 0.666667,
+    "f1": 0.758621
+   },
+   "Singapore": {
+    "true_pairs": 20,
+    "merged_pairs": 20,
+    "correct": 18,
+    "wrong": 2,
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1": 0.9
+   }
+  }
+ },
+ "wrong_merges": {
+  "hotel": [
+   {
+    "city": "Bangkok",
+    "openstreetmap": "Dusit Thani Hotel",
+    "merged_with": "Dusit Thani Bangkok",
+    "tagged_as": "Dusit Thani Bangkok",
+    "metres_apart": 82,
+    "identical_name": false,
+    "ids": [
+     "way/1266545781",
+     "Q6673698",
+     "Q141899510"
+    ]
+   },
+   {
+    "city": "Bangkok",
+    "openstreetmap": "Grande Centre Point Ratchadamri",
+    "merged_with": "Grande Centre Point Hotel Ratchadamri Bangkok",
+    "tagged_as": "Grande Center Point Ratchadamri",
+    "metres_apart": 25,
+    "identical_name": false,
+    "ids": [
+     "way/157522277",
+     "Q111403192",
+     "Q17198600"
+    ]
+   },
+   {
+    "city": "Bangkok",
+    "openstreetmap": "Pullman Bangkok Hotel G",
+    "merged_with": "Pullman Bangkok Hotel G",
+    "tagged_as": "Pullman Bangkok Hotel G",
+    "metres_apart": 19,
+    "identical_name": true,
+    "ids": [
+     "way/231405197",
+     "Q111403253",
+     "Q7553769"
+    ]
+   },
+   {
+    "city": "Bangkok",
+    "openstreetmap": "Shangri-La Hotel Bangkok",
+    "merged_with": "Shangri-La Bangkok",
+    "tagged_as": "Shangri-La Hotel, Bangkok",
+    "metres_apart": 101,
+    "identical_name": false,
+    "ids": [
+     "way/342200086",
+     "Q111403262",
+     "Q19840749"
+    ]
+   },
+   {
+    "city": "Bangkok",
+    "openstreetmap": "W Hotel Bangkok",
+    "merged_with": "W Bangkok Hotel",
+    "tagged_as": "W Bangkok",
+    "metres_apart": 63,
+    "identical_name": false,
+    "ids": [
+     "way/261527060",
+     "Q111403258",
+     "Q28444718"
+    ]
+   },
+   {
+    "city": "Dubai",
+    "openstreetmap": "Fairmont Dubai",
+    "merged_with": "Fairmont Dubai",
+    "tagged_as": "Fairmont Dubai",
+    "metres_apart": 76,
+    "identical_name": true,
+    "ids": [
+     "way/230622943",
+     "Q111150361",
+     "Q4264169"
+    ]
+   },
+   {
+    "city": "Dubai",
+    "openstreetmap": "Hyatt Regency Dubai",
+    "merged_with": "Hyatt Regency Dubai",
+    "tagged_as": "Hyatt Regency Dubai",
+    "metres_apart": 74,
+    "identical_name": true,
+    "ids": [
+     "way/98642884",
+     "Q111150525",
+     "Q5952885"
+    ]
+   },
+   {
+    "city": "Dubai",
+    "openstreetmap": "Jumeirah Beach Hotel",
+    "merged_with": "Jumeirah Beach Hotel",
+    "tagged_as": "Jumeirah Beach Hotel",
+    "metres_apart": 119,
+    "identical_name": true,
+    "ids": [
+     "way/10316322",
+     "Q111150279",
+     "Q647585"
+    ]
+   },
+   {
+    "city": "Dubai",
+    "openstreetmap": "Jumeirah Emirates Towers Hotel",
+    "merged_with": "Jumeirah Emirates Towers",
+    "tagged_as": "Jumeirah Emirates Towers Hotel",
+    "metres_apart": 170,
+    "identical_name": false,
+    "ids": [
+     "way/393391115",
+     "Q111150351",
+     "Q1049027"
+    ]
+   },
+   {
+    "city": "Dubai",
+    "openstreetmap": "Park Hyatt Dubai",
+    "merged_with": "Park Hyatt Dubai Creek Golf & Yatch Club",
+    "tagged_as": "Park Hyatt Dubai",
+    "metres_apart": 93,
+    "identical_name": false,
+    "ids": [
+     "relation/5829240",
+     "Q136513000",
+     "Q111150463"
+    ]
+   },
+   {
+    "city": "Dubai",
+    "openstreetmap": "Shangri La",
+    "merged_with": "Shangri-La Dubai",
+    "tagged_as": "Shangri-La Hotel Dubai",
+    "metres_apart": 10,
+    "identical_name": false,
+    "ids": [
+     "way/125848292",
+     "Q111150336",
+     "Q3751975"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Au Manoir Saint-Germain des Prés",
+    "merged_with": "Au Manoir Saint Germain Paris",
+    "tagged_as": "Hôtel Au Manoir Saint Germain des Prés",
+    "metres_apart": 10,
+    "identical_name": false,
+    "ids": [
+     "node/394566883",
+     "Q111390692",
+     "Q23258"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Best Western Premier Le Swann",
+    "merged_with": "Best Western Premier Le Swann",
+    "tagged_as": null,
+    "metres_apart": 8,
+    "identical_name": true,
+    "ids": [
+     "node/1214588638",
+     "Q111390942",
+     "Q56600367"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Burgundy Paris",
+    "merged_with": "Le Burgundy Paris",
+    "tagged_as": "Burgundy Paris",
+    "metres_apart": 18,
+    "identical_name": false,
+    "ids": [
+     "node/4536397848",
+     "Q111390808",
+     "Q2928464"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Dadou Paris",
+    "merged_with": "Dadou",
+    "tagged_as": "Dadou Paris",
+    "metres_apart": 189,
+    "identical_name": false,
+    "ids": [
+     "way/1513909760",
+     "Q142112024",
+     "Q112016468"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Forest Hill Paris Meudon-Vélizy",
+    "merged_with": "Hotel Forest Hill Meudon-Velizy",
+    "tagged_as": null,
+    "metres_apart": 48,
+    "identical_name": false,
+    "ids": [
+     "node/2824492989",
+     "Q111411948",
+     "Q3077155"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Holiday Inn : Gare de L'est",
+    "merged_with": "Holiday Inn Paris Gare de l'Est",
+    "tagged_as": "Terminus Est",
+    "metres_apart": 12,
+    "identical_name": false,
+    "ids": [
+     "node/797978414",
+     "Q111390886",
+     "Q3518472"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Hôtel Château Frontenac",
+    "merged_with": "Chateau Frontenac Paris",
+    "tagged_as": "Hôtel Château Frontenac",
+    "metres_apart": 15,
+    "identical_name": false,
+    "ids": [
+     "node/3981588788",
+     "Q111390823",
+     "Q48748404"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Hôtel Edouard 7",
+    "merged_with": "Edouard 7 Paris Opéra",
+    "tagged_as": "Hôtel Edouard 7",
+    "metres_apart": 7,
+    "identical_name": false,
+    "ids": [
+     "node/2952203555",
+     "Q112016415",
+     "Q3145485"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Hôtel Mercure Paris 19 Philharmonie La Villette",
+    "merged_with": "Mercure Paris 19 Philharmonie La Villette",
+    "tagged_as": null,
+    "metres_apart": 26,
+    "identical_name": false,
+    "ids": [
+     "node/861288578",
+     "Q111390964",
+     "Q24698783"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Hôtel Odéon Saint-Germain",
+    "merged_with": "Odeon Hotel",
+    "tagged_as": "Hotel Odeon Saint-Germain",
+    "metres_apart": 92,
+    "identical_name": false,
+    "ids": [
+     "node/9780227591",
+     "Q111877077",
+     "Q111390668"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Hôtel Rochester",
+    "merged_with": "Rochester Champs Elysees Paris",
+    "tagged_as": "Hôtel Rochester Champs-Élysées",
+    "metres_apart": 6,
+    "identical_name": false,
+    "ids": [
+     "node/3780950462",
+     "Q111390869",
+     "Q37812883"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Hôtel Stendhal Paris Place Vendôme MGallery by Sofitel",
+    "merged_with": "Hotel Stendhal Place Vendome Paris MGallery",
+    "tagged_as": null,
+    "metres_apart": 8,
+    "identical_name": false,
+    "ids": [
+     "way/54730687",
+     "Q111390802",
+     "Q27832625"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Hôtel d'Orsay",
+    "merged_with": "Gare d'Orsay",
+    "tagged_as": "Hotel d'Orsay - Esprit de France",
+    "metres_apart": 165,
+    "identical_name": false,
+    "ids": [
+     "node/4124777089",
+     "Q2698691",
+     "Q111390754"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Hôtel de Berri Champs-Élysées, a Luxury Collection Hotel",
+    "merged_with": "Hôtel de Berri, A Luxury Collection Hotel, Paris",
+    "tagged_as": "Hôtel de Berri Champs-Élysées, a Luxury Collection Hotel",
+    "metres_apart": 46,
+    "identical_name": false,
+    "ids": [
+     "node/6468216155",
+     "Q112016434",
+     "Q111411994"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Le Bristol",
+    "merged_with": "Le Bristol Paris - an Oetker Collection Hotel",
+    "tagged_as": "Hôtel Le Bristol Paris",
+    "metres_apart": 1,
+    "identical_name": false,
+    "ids": [
+     "relation/1067208",
+     "Q111390858",
+     "Q3145551"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Le Meurice",
+    "merged_with": "Le Meurice",
+    "tagged_as": "Hôtel Meurice",
+    "metres_apart": 22,
+    "identical_name": true,
+    "ids": [
+     "node/1296703177",
+     "Q111390781",
+     "Q3145596"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Le Royal Monceau – Raffles Paris",
+    "merged_with": "Hôtel le Royal Monceau Raffles Paris",
+    "tagged_as": "Royal Monceau",
+    "metres_apart": 40,
+    "identical_name": false,
+    "ids": [
+     "node/3688015011",
+     "Q111390915",
+     "Q3445992"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Les Bains Paris",
+    "merged_with": "Hotel Les Bains Paris",
+    "tagged_as": "Les Bains-Douches",
+    "metres_apart": 5,
+    "identical_name": false,
+    "ids": [
+     "node/706168394",
+     "Q111411972",
+     "Q3230922"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "MGallery Paris Bastille Boutet",
+    "merged_with": "Hôtel Paris Bastille Boutet",
+    "tagged_as": null,
+    "metres_apart": 13,
+    "identical_name": false,
+    "ids": [
+     "way/63643450",
+     "Q28041305",
+     "Q18981063"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "MGallery Paris Bastille Boutet",
+    "merged_with": "Hôtel Paris Bastille Boutet - MGallery by Sofitel",
+    "tagged_as": null,
+    "metres_apart": 16,
+    "identical_name": false,
+    "ids": [
+     "way/63643450",
+     "Q111390660",
+     "Q18981063"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Odéon Hotel",
+    "merged_with": "Hotel Odeon Saint-Germain",
+    "tagged_as": "Odeon Hotel",
+    "metres_apart": 95,
+    "identical_name": false,
+    "ids": [
+     "node/4252364889",
+     "Q111390668",
+     "Q111877077"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Relais Saint-Sulpice",
+    "merged_with": "Le Relais Saint Sulpice",
+    "tagged_as": "3 rue Garancière, Paris",
+    "metres_apart": 6,
+    "identical_name": false,
+    "ids": [
+     "relation/974814",
+     "Q111877076",
+     "Q22924546"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Saint-James",
+    "merged_with": "Saint James Paris",
+    "tagged_as": "Building of the Thiers Fund",
+    "metres_apart": 1,
+    "identical_name": false,
+    "ids": [
+     "way/80839997",
+     "Q3463860",
+     "Q22922223"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Amoy Hotel",
+    "merged_with": "Amoy by Far East Hospitality",
+    "tagged_as": "Fuk Tak Chi Temple",
+    "metres_apart": 39,
+    "identical_name": false,
+    "ids": [
+     "node/4302905889",
+     "Q111399642",
+     "Q4845494"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "DoubleTree by Hilton Singapore Robertson Quay",
+    "merged_with": "DoubleTree by Hilton Singapore Robertson Quay",
+    "tagged_as": "DoubleTree by Hilton",
+    "metres_apart": 20,
+    "identical_name": true,
+    "ids": [
+     "node/8223784348",
+     "Q142085492",
+     "Q2504643"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Fragrance Hotel (Balestier)",
+    "merged_with": "Fragrance Hotel - Balestier",
+    "tagged_as": "Fragrance Hotel - Balestier",
+    "metres_apart": 7,
+    "identical_name": true,
+    "ids": [
+     "way/439331539",
+     "Q139504118",
+     "Q111429494"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Fragrance Hotel (Classic)",
+    "merged_with": "Fragrance Hotel - Classic",
+    "tagged_as": "Fragrance Hotel - Classic",
+    "metres_apart": 1,
+    "identical_name": true,
+    "ids": [
+     "way/287646952",
+     "Q111429490",
+     "Q139718080"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Fragrance Hotel (Oasis)",
+    "merged_with": "Fragrance Hotel - Oasis",
+    "tagged_as": "Fragrance Hotel - Oasis",
+    "metres_apart": 12,
+    "identical_name": true,
+    "ids": [
+     "way/261019271",
+     "Q111429489",
+     "Q139472369"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Hotel 81 (Gold)",
+    "merged_with": "Hotel 81 Gold",
+    "tagged_as": "Hotel 81 Geylang",
+    "metres_apart": 11,
+    "identical_name": true,
+    "ids": [
+     "node/4302905977",
+     "Q111429570",
+     "Q111429520"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Hotel 81 (Lucky)",
+    "merged_with": "Hotel 81 Lucky",
+    "tagged_as": "Hotel 81 Geylang",
+    "metres_apart": 7,
+    "identical_name": true,
+    "ids": [
+     "node/4302906042",
+     "Q111429521",
+     "Q111429520"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Hotel 81 (Palace)",
+    "merged_with": "Hotel 81 Palace Singapore",
+    "tagged_as": "Hotel 81 Palace",
+    "metres_apart": 19,
+    "identical_name": false,
+    "ids": [
+     "way/121872890",
+     "Q111429518",
+     "Q111429569"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Hotel 81 (Rochor)",
+    "merged_with": "Hotel 81 Rocher",
+    "tagged_as": "Hotel 81 Rochor",
+    "metres_apart": 13,
+    "identical_name": false,
+    "ids": [
+     "way/176326905",
+     "Q115967199",
+     "Q111429462"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Hotel Clover (The Arts)",
+    "merged_with": "Hotel Clover The Arts",
+    "tagged_as": "Hotel Clover",
+    "metres_apart": 13,
+    "identical_name": true,
+    "ids": [
+     "node/4302905812",
+     "Q111429450",
+     "Q115968303"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Oasia Hotel (Downtown)",
+    "merged_with": "Oasia Hotel Downtown, Singapore by Far East Hospitality",
+    "tagged_as": "Oasia Hotel Downtown",
+    "metres_apart": 8,
+    "identical_name": false,
+    "ids": [
+     "way/393100847",
+     "Q111406929",
+     "Q85790128"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Parkroyal Collection Marina Bay",
+    "merged_with": "Parkroyal Collection Marina Bay, Singapore",
+    "tagged_as": "Parkroyal Collection Marina Bay, Singapore",
+    "metres_apart": 74,
+    "identical_name": false,
+    "ids": [
+     "way/742205653",
+     "Q111399640",
+     "Q6763868"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "The Capitol Kempinski Hotel",
+    "merged_with": "The Capitol Kempinski Hotel Singapore",
+    "tagged_as": "Stamford House, Singapore",
+    "metres_apart": 58,
+    "identical_name": false,
+    "ids": [
+     "way/103110145",
+     "Q111399613",
+     "Q7597400"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "The Scarlet Hotel",
+    "merged_with": "The Scarlet",
+    "tagged_as": "The Scarlet Hotel",
+    "metres_apart": 11,
+    "identical_name": false,
+    "ids": [
+     "node/4302906142",
+     "Q133272808",
+     "Q7762427"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "five/6 Hotel Splendour",
+    "merged_with": "five/6 Hotel Splendour (SG Clean Certified)",
+    "tagged_as": "Five/6 Hotel Splendour",
+    "metres_apart": 19,
+    "identical_name": false,
+    "ids": [
+     "node/9814782026",
+     "Q111429508",
+     "Q111429507"
+    ]
+   }
+  ],
+  "sightseeing": [
+   {
+    "city": "Bangkok",
+    "openstreetmap": "Chulalongkorn University Museum",
+    "merged_with": "Chulalongkorn University Museum of Natural History",
+    "tagged_as": "Chulalongkorn University Museum",
+    "metres_apart": 346,
+    "identical_name": false,
+    "ids": [
+     "way/200670984",
+     "Q13018177",
+     "Q29343840"
+    ]
+   },
+   {
+    "city": "Bangkok",
+    "openstreetmap": "Siriraj Bimuksthan Museum",
+    "merged_with": "Siriraj Bimuksthan Museum",
+    "tagged_as": "Thonburi Railway Station",
+    "metres_apart": 13,
+    "identical_name": true,
+    "ids": [
+     "way/320273828",
+     "Q73429894",
+     "Q130198"
+    ]
+   },
+   {
+    "city": "Dubai",
+    "openstreetmap": "Dubai Municipality Museum",
+    "merged_with": "Dubai Museum",
+    "tagged_as": "Dubai Municipality Museum",
+    "metres_apart": 542,
+    "identical_name": false,
+    "ids": [
+     "way/437617706",
+     "Q2125281",
+     "Q125496568"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Bourse de Commerce",
+    "merged_with": "Bourse de Commerce - Pinault Collection",
+    "tagged_as": "Bourse de commerce",
+    "metres_apart": 1,
+    "identical_name": false,
+    "ids": [
+     "way/19856722",
+     "Q108740128",
+     "Q691375"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Galerie de Botanique",
+    "merged_with": "Galerie de Botanique",
+    "tagged_as": "herbarium",
+    "metres_apart": 13,
+    "identical_name": true,
+    "ids": [
+     "way/21999403",
+     "Q16638401",
+     "Q181916"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Institut Giacometti",
+    "merged_with": "Giacometti Institute",
+    "tagged_as": "Hôtel Follot",
+    "metres_apart": 7,
+    "identical_name": false,
+    "ids": [
+     "relation/1213090",
+     "Q108761407",
+     "Q22980309"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Jardin Tino Rossi - Musée de la Sculpture en Plein Air",
+    "merged_with": "Musée de la sculpture en plein air",
+    "tagged_as": "jardin Tino-Rossi",
+    "metres_apart": 108,
+    "identical_name": false,
+    "ids": [
+     "way/23644147",
+     "Q2796641",
+     "Q947877"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Louvre Pyramid",
+    "merged_with": "Louvre",
+    "tagged_as": "Louvre Pyramid",
+    "metres_apart": 11,
+    "identical_name": false,
+    "ids": [
+     "way/375076234",
+     "Q19675",
+     "Q13397"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Musée Rodin",
+    "merged_with": "Musée Rodin",
+    "tagged_as": "Musée Rodin",
+    "metres_apart": 6512,
+    "identical_name": true,
+    "ids": [
+     "node/6244621290",
+     "Q650519",
+     "Q14912870"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Musée Roybet Fould",
+    "merged_with": "Musée Roybet Fould",
+    "tagged_as": "Pavillon de la Suède et de la Norvège, Courbevoie",
+    "metres_apart": 56,
+    "identical_name": true,
+    "ids": [
+     "way/82241201",
+     "Q3329330",
+     "Q22924332"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Musée des Moulages",
+    "merged_with": "Musée des moulages",
+    "tagged_as": "Université Paul Valéry. Musée des moulages",
+    "metres_apart": 16,
+    "identical_name": true,
+    "ids": [
+     "way/692817231",
+     "Q105687130",
+     "Q50380198"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Musée du Parfum Fragonard",
+    "merged_with": "Grand Musée du Parfum",
+    "tagged_as": "Musée du Parfum",
+    "metres_apart": 1135,
+    "identical_name": false,
+    "ids": [
+     "node/12139277959",
+     "Q55612907",
+     "Q4820646"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Mémorial de la Shoah",
+    "merged_with": "Mémorial de la Shoah à Drancy",
+    "tagged_as": "Mémorial de la Shoah",
+    "metres_apart": 9984,
+    "identical_name": false,
+    "ids": [
+     "way/124052479",
+     "Q85854201",
+     "Q479218"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Mémorial de la Shoah de Drancy",
+    "merged_with": "Mémorial de la Shoah",
+    "tagged_as": null,
+    "metres_apart": 10039,
+    "identical_name": false,
+    "ids": [
+     "way/465618528",
+     "Q479218",
+     "Q26493376"
+    ]
+   },
+   {
+    "city": "Paris",
+    "openstreetmap": "Mémorial de la Shoah de Drancy",
+    "merged_with": "Mémorial de la Shoah à Drancy",
+    "tagged_as": null,
+    "metres_apart": 96,
+    "identical_name": false,
+    "ids": [
+     "way/465618528",
+     "Q85854201",
+     "Q26493376"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Singapore Zoo",
+    "merged_with": "Singapore Miniature Zoo",
+    "tagged_as": "Singapore Zoo",
+    "metres_apart": 12696,
+    "identical_name": false,
+    "ids": [
+     "node/1857029103",
+     "Q109283876",
+     "Q2709506"
+    ]
+   },
+   {
+    "city": "Singapore",
+    "openstreetmap": "Singapore Zoo",
+    "merged_with": "Singapore Miniature Zoo",
+    "tagged_as": "Singapore Zoo",
+    "metres_apart": 12690,
+    "identical_name": false,
+    "ids": [
+     "way/262885931",
+     "Q109283876",
+     "Q2709506"
+    ]
+   }
+  ]
+ },
+ "missed": {
+  "hotel": {
+   "pairs": 42,
+   "never_compared": 9,
+   "list": [
+    {
+     "city": "Bangkok",
+     "openstreetmap": "Baiyoke Tower II",
+     "wikidata": "Baiyoke Sky Hotel",
+     "metres_apart": 45,
+     "score": 0.0025
+    },
+    {
+     "city": "Bangkok",
+     "openstreetmap": "Baiyoke Tower II",
+     "wikidata": "Baiyoke Sky Hotel",
+     "metres_apart": 45,
+     "score": 0.0025
+    },
+    {
+     "city": "Bangkok",
+     "openstreetmap": "Movenpick BDMS Wellness Resort Bangkok",
+     "wikidata": "Swissôtel Nai Lert Park Hotel",
+     "metres_apart": 19,
+     "score": null
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Al Rabia Hotel",
+     "wikidata": "OYO 350 Al Rabia",
+     "metres_apart": 42,
+     "score": 0.5585
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Bulgari Hotel Dubai",
+     "wikidata": "Bulgari Resort Dubai",
+     "metres_apart": 95,
+     "score": 0.0603
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "DAMAC Paramount Hotel & Residences",
+     "wikidata": "Paramount Hotel Dubai",
+     "metres_apart": 38,
+     "score": 0.1027
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Eureka",
+     "wikidata": "OYO 367 Eureka Hotel",
+     "metres_apart": 48,
+     "score": 0.0327
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "FORM Hotel Dubai",
+     "wikidata": "FORM Hotel Dubai, a Member of Design Hotels",
+     "metres_apart": 8,
+     "score": 0.4754
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "MarcoPolo Hotel",
+     "wikidata": "Marco Polo Hotel",
+     "metres_apart": 19,
+     "score": null
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Novotel",
+     "wikidata": "Novotel World Trade Centre Dubai",
+     "metres_apart": 251,
+     "score": 0.0026
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Rose Rayhaan by Rotana",
+     "wikidata": "Rose Tower",
+     "metres_apart": 10,
+     "score": 0.0084
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Seaview Hotel, Dubai",
+     "wikidata": "Sea View Hotel Dubai",
+     "metres_apart": 20,
+     "score": null
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Time Square Hotel",
+     "wikidata": "Grand Square Hotel",
+     "metres_apart": 68,
+     "score": 0.0034
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Trans World Hotel",
+     "wikidata": "OYO 338 Transworld Hotel",
+     "metres_apart": 91,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "CitizenM",
+     "wikidata": "citizenM Paris Gare de Lyon",
+     "metres_apart": 4,
+     "score": 0.4141
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Felicite",
+     "wikidata": "Hotel de la Felicite",
+     "metres_apart": 5,
+     "score": 0.4199
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Four Seasons Hôtel George V",
+     "wikidata": "Hôtel George-V",
+     "metres_apart": 4,
+     "score": 0.0331
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Fred Hôtel",
+     "wikidata": "Fred'Hotel",
+     "metres_apart": 5,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Grand Hôtel Champs Elysees",
+     "wikidata": "Radisson Blu Champs-Elysées, Paris",
+     "metres_apart": 13,
+     "score": 0.0012
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hilton",
+     "wikidata": "Hilton Paris La Defense",
+     "metres_apart": 3,
+     "score": 0.4141
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Holiday Inn : Gare de L'est",
+     "wikidata": "Terminus Est",
+     "metres_apart": 8,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hôtel Avalon Paris",
+     "wikidata": "Avalon Hotel Paris *** Gare du Nord by HipHopHoste",
+     "metres_apart": 15,
+     "score": 0.2135
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hôtel L'Horset Opéra",
+     "wikidata": "Hotel L'Horset Opera, BW Premier Collection",
+     "metres_apart": 12,
+     "score": 0.3835
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hôtel La Régence",
+     "wikidata": "Hôtel Régence Etoile Paris",
+     "metres_apart": 6,
+     "score": 0.067
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hôtel Marriott",
+     "wikidata": "Paris Marriott Champs Elysees Hotel",
+     "metres_apart": 3,
+     "score": 0.0056
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hôtel Mercure Paris Montmartre Sacré Cœur",
+     "wikidata": "Mercure Paris Montmartre Sacré Coeur",
+     "metres_apart": 9,
+     "score": 0.4616
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hôtel Rochechouart",
+     "wikidata": "Hotel Carlton's",
+     "metres_apart": 12,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hôtel d'Orsay",
+     "wikidata": "Hotel d'Orsay - Esprit de France",
+     "metres_apart": 3,
+     "score": 0.4141
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Le Rocroy",
+     "wikidata": "Hotel Le Rocroy **** Gare du Nord by HipHopHostels",
+     "metres_apart": 11,
+     "score": 0.4118
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Les Trois Collèges",
+     "wikidata": "Hôtel des 3 Collèges",
+     "metres_apart": 3,
+     "score": 0.0002
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Marriott",
+     "wikidata": "Paris Marriott Rive Gauche",
+     "metres_apart": 9,
+     "score": 0.0025
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "NH Collection Paris Ponthieu Champs-Élysées",
+     "wikidata": "Hôtel Beauchamps",
+     "metres_apart": 7,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "New Hotel Roblin",
+     "wikidata": "Newhotel Roblin",
+     "metres_apart": 3,
+     "score": 0.0094
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Novotel",
+     "wikidata": "Novotel Paris Créteil Le Lac",
+     "metres_apart": 13,
+     "score": 0.1094
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Suites & hôtel Montparnasse (Helzear)",
+     "wikidata": "Helzear Montparnasse by Esteem",
+     "metres_apart": 2,
+     "score": 0.0449
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "Amoy Hotel",
+     "wikidata": "Fuk Tak Chi Temple",
+     "metres_apart": 15,
+     "score": null
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "Cube Hotel",
+     "wikidata": "Cube - Boutique Capsule Hotel @ Kampong Glam",
+     "metres_apart": 20,
+     "score": 0.0091
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "G4 Station Backpackers Hostel",
+     "wikidata": "G4 Station",
+     "metres_apart": 3,
+     "score": 0.2123
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "Hotel 81 (Gold)",
+     "wikidata": "Hotel 81 Geylang",
+     "metres_apart": 11,
+     "score": 0.0185
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "Hotel 81 (Lucky)",
+     "wikidata": "Hotel 81 Geylang",
+     "metres_apart": 26,
+     "score": 0.0145
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "Hotel Clover (The Arts)",
+     "wikidata": "Hotel Clover",
+     "metres_apart": 2198,
+     "score": 0.0019
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "RedDoorz @Little India",
+     "wikidata": "RedDoorz Plus @ Little India",
+     "metres_apart": 21,
+     "score": 0.4591
+    }
+   ]
+  },
+  "sightseeing": {
+   "pairs": 53,
+   "never_compared": 11,
+   "list": [
+    {
+     "city": "Bangkok",
+     "openstreetmap": "Bangkokian Museum",
+     "wikidata": "Bangkok Folk Museum",
+     "metres_apart": 25,
+     "score": 0.0015
+    },
+    {
+     "city": "Bangkok",
+     "openstreetmap": "Dib International Contemporary Art Museum",
+     "wikidata": "Dib Bangkok",
+     "metres_apart": 1,
+     "score": 0.0006
+    },
+    {
+     "city": "Bangkok",
+     "openstreetmap": "Museum of Natural History",
+     "wikidata": "Chulalongkorn University Museum of Natural History",
+     "metres_apart": 10,
+     "score": 0.5526
+    },
+    {
+     "city": "Bangkok",
+     "openstreetmap": "Rattanakosin Exhibition Hall",
+     "wikidata": "Nitas Rattanakosin",
+     "metres_apart": 4,
+     "score": 0.0001
+    },
+    {
+     "city": "Bangkok",
+     "openstreetmap": "Wang Suan Phakkat",
+     "wikidata": "Suan Pakkad Palace",
+     "metres_apart": 18,
+     "score": 0.0001
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Al Fahidi Historical Neighbourhood",
+     "wikidata": "Al Bastakiya",
+     "metres_apart": 39,
+     "score": 0.0004
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Coffee Museum",
+     "wikidata": "Dubai Coffee Museum",
+     "metres_apart": 71,
+     "score": 0.1683
+    },
+    {
+     "city": "Dubai",
+     "openstreetmap": "Coins Museum",
+     "wikidata": "Dubai Coins Museum",
+     "metres_apart": 5,
+     "score": 0.1581
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Architecture and Heritage City Museum",
+     "wikidata": "Cité de l'architecture et du patrimoine",
+     "metres_apart": 45,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Carnavalet Museum",
+     "wikidata": "Musée Carnavalet",
+     "metres_apart": 34,
+     "score": 0.0005
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Discovery Palace",
+     "wikidata": "Palais de la Découverte",
+     "metres_apart": 11,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Domaine de Bellevue",
+     "wikidata": "Château de Bellevue",
+     "metres_apart": 12,
+     "score": 0.1211
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Espace Dali",
+     "wikidata": "Dalí Paris",
+     "metres_apart": 14,
+     "score": 0.0001
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Fondation Azzedine Alaïa",
+     "wikidata": "Azzedine Alaïa Gallery",
+     "metres_apart": 24,
+     "score": 0.0351
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Galerie du Montparnasse",
+     "wikidata": "Gallery of Montparnasse",
+     "metres_apart": 18,
+     "score": 0.0001
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Galerie-musée Baccarat",
+     "wikidata": "Musée Baccarat",
+     "metres_apart": 5,
+     "score": 0.4169
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Galliera Museum",
+     "wikidata": "Palais Galliera",
+     "metres_apart": 17,
+     "score": 0.0001
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Hôtel d'Heidelbach",
+     "wikidata": "Panthéon Bouddhique",
+     "metres_apart": 5,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Institut du Monde arabe",
+     "wikidata": "Arab World Institute",
+     "metres_apart": 14,
+     "score": 0.002
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Institut suédois",
+     "wikidata": "Institut Tessin",
+     "metres_apart": 27,
+     "score": 0.0009
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Jeu de Paume",
+     "wikidata": "Galerie nationale du Jeu de Paume",
+     "metres_apart": 14,
+     "score": 0.0041
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Maison de Chateaubriand",
+     "wikidata": "Vallée-aux-Loups",
+     "metres_apart": 1,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Mineralogy Museum",
+     "wikidata": "Musée de Minéralogie",
+     "metres_apart": 25,
+     "score": 0.0002
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Modern Art Museum of Paris",
+     "wikidata": "Musée d'art moderne de Paris",
+     "metres_apart": 1,
+     "score": 0.0009
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Museum of Arts et Métiers",
+     "wikidata": "Musée des Arts et Métiers",
+     "metres_apart": 10,
+     "score": 0.0405
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Museum of Fine Arts of the City of Paris",
+     "wikidata": "Petit Palais",
+     "metres_apart": 30,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Museum of Mankind",
+     "wikidata": "Musée de l'Homme",
+     "metres_apart": 23,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Museum of Orsay",
+     "wikidata": "Musée d'Orsay",
+     "metres_apart": 6,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Museum of Relief Maps",
+     "wikidata": "Musée des Plans-Reliefs",
+     "metres_apart": 0,
+     "score": 0.0002
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Museum of the Order of the Liberation",
+     "wikidata": "Musée de l'ordre de la Libération",
+     "metres_apart": 3,
+     "score": 0.0001
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée Adam Mickiewicz",
+     "wikidata": "Adam Mickiewicz Museum",
+     "metres_apart": 13,
+     "score": 0.0949
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée Guimet",
+     "wikidata": "Guimet Museum",
+     "metres_apart": 27,
+     "score": 0.0002
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée National de Céramique",
+     "wikidata": "National Museum of Ceramics",
+     "metres_apart": 136,
+     "score": 0.0003
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée Paul Landowski",
+     "wikidata": "Paul Landowski museum",
+     "metres_apart": 19,
+     "score": 0.0949
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée d'Histoire de la Médecine",
+     "wikidata": "Museum of the History of Medicine, Paris",
+     "metres_apart": 28,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée de la colombophilie militaire",
+     "wikidata": "Musée colombophile militaire du Mont-Valérien",
+     "metres_apart": 2,
+     "score": 0.0143
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée de l’histoire de l’immigration",
+     "wikidata": "Cité nationale de l'histoire de l'immigration",
+     "metres_apart": 16,
+     "score": 0.1244
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée des Archives nationales",
+     "wikidata": "Museum of National Archives",
+     "metres_apart": 161,
+     "score": 0.0633
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée des égouts",
+     "wikidata": "Paris Sewer Museum",
+     "metres_apart": 5,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée du Luxembourg",
+     "wikidata": "Luxembourg Museum",
+     "metres_apart": 2,
+     "score": 0.0002
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Musée national Eugène Delacroix",
+     "wikidata": "Eugène-Delacroix National Museum",
+     "metres_apart": 7,
+     "score": 0.2878
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "National Museum of the Navy",
+     "wikidata": "Musée national de la Marine de Paris",
+     "metres_apart": 18,
+     "score": 0.0
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Orangerie Museum",
+     "wikidata": "Musée de l'Orangerie",
+     "metres_apart": 13,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Palais de Chaillot",
+     "wikidata": "Chaillot Palace",
+     "metres_apart": 78,
+     "score": 0.0001
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Parc zoologique de Paris",
+     "wikidata": "Paris Zoological Park",
+     "metres_apart": 106,
+     "score": 0.0003
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Quai Branly Museum",
+     "wikidata": "Musée du quai Branly",
+     "metres_apart": 27,
+     "score": 0.0006
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Rodin Museum",
+     "wikidata": "Musée Rodin",
+     "metres_apart": 78,
+     "score": 0.0002
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Royal Palace",
+     "wikidata": "Palais-Royal",
+     "metres_apart": 21,
+     "score": 0.0
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "The Army Museum",
+     "wikidata": "Musée de l'Armée",
+     "metres_apart": 67,
+     "score": null
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "The Cluny Museum",
+     "wikidata": "Musée de Cluny",
+     "metres_apart": 32,
+     "score": 0.0001
+    },
+    {
+     "city": "Paris",
+     "openstreetmap": "Tropical aquarium",
+     "wikidata": "Aquarium du palais de la Porte Dorée",
+     "metres_apart": 27,
+     "score": 0.0
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "Battlebox Visitor Centre",
+     "wikidata": "The Battle Box",
+     "metres_apart": 0,
+     "score": 0.0001
+    },
+    {
+     "city": "Singapore",
+     "openstreetmap": "Objectifs - Centre for Photography and Film",
+     "wikidata": "Objectifs",
+     "metres_apart": 17,
+     "score": 0.0162
+    }
+   ]
+  }
+ },
+ "refit_on_tag_labels": {
+  "hotel": {
+   "compared_pairs": 171836,
+   "matching_pairs": 1143,
+   "false_merge_budget": 0.01,
+   "merges_automatically": false,
+   "held_out": {
+    "true_pairs": 674,
+    "merged_pairs": 0,
+    "correct": 0,
+    "wrong": 0,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "sent_to_a_person": 21,
+    "true_pairs_sent_to_a_person": 20,
+    "merge_from_score": 1.01,
+    "ask_from_score": 0.998884
+   }
+  },
+  "sightseeing": {
+   "compared_pairs": 148843,
+   "matching_pairs": 767,
+   "false_merge_budget": 0.01,
+   "merges_automatically": false,
+   "held_out": {
+    "true_pairs": 201,
+    "merged_pairs": 0,
+    "correct": 0,
+    "wrong": 0,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "sent_to_a_person": 3,
+    "true_pairs_sent_to_a_person": 3,
+    "merge_from_score": 1.01,
+    "ask_from_score": 0.999389
+   }
+  }
+ },
+ "seconds": 49.1
+}

@@ -1,0 +1,116 @@
+{
+ "fetched_at": "2026-12-22 15:44 UTC",
+ "area": "a square of 0.18 degrees of latitude (about 20 km) around each city centre",
+ "boxes_south_west_north_east": {
+  "Dubai": [
+   25.1148,
+   55.17133,
+   25.2948,
+   55.37027
+  ],
+  "Singapore": [
+   1.2621,
+   103.72977,
+   1.4421,
+   103.90983
+  ],
+  "Paris": [
+   48.7666,
+   2.21541,
+   48.9466,
+   2.48899
+  ],
+  "Bangkok": [
+   13.6663,
+   100.40914,
+   13.8463,
+   100.59446
+  ],
+  "London": [
+   51.4174,
+   -0.2724,
+   51.5974,
+   0.0168
+  ],
+  "Rome": [
+   41.8128,
+   12.37548,
+   41.9928,
+   12.61732
+  ],
+  "Barcelona": [
+   41.2951,
+   2.05345,
+   41.4751,
+   2.29335
+  ],
+  "Istanbul": [
+   40.9182,
+   28.85913,
+   41.0982,
+   29.09767
+  ],
+  "Amsterdam": [
+   52.2776,
+   4.7567,
+   52.4576,
+   5.0515
+  ],
+  "New York": [
+   40.6228,
+   -74.12474,
+   40.8028,
+   -73.88726
+  ],
+  "Tokyo": [
+   35.5862,
+   139.53951,
+   35.7662,
+   139.76109
+  ],
+  "Hong Kong": [
+   22.2293,
+   114.07211,
+   22.4093,
+   114.26669
+  ],
+  "Kuala Lumpur": [
+   3.049,
+   101.59676,
+   3.229,
+   101.77704
+  ],
+  "Phuket": [
+   7.7904,
+   98.30144,
+   7.9704,
+   98.48316
+  ]
+ },
+ "openstreetmap": {
+  "server": "Overpass API (public servers)",
+  "objects": 3809,
+  "selection": "tourism = hotel, hostel, guest_house, motel, apartment, attraction, museum, gallery, viewpoint, zoo, aquarium, theme_park; with a name and a wikidata tag",
+  "truth": "wikidata_tag is the tag as written; wikidata is the item it leads to today (17 tags name an item that Wikidata has merged into another one and are followed through the redirect)"
+ },
+ "wikidata": {
+  "server": "Wikidata Query Service",
+  "items": 10572,
+  "selection": "in_class = true: instance of (or of a subclass of) the classes below, inside the box; these are the Wikidata side of the test. in_class = false: other items that an OpenStreetMap object above points at; the matcher never gets them, they only name the tagged item in the list of wrong merges",
+  "classes": {
+   "hotel": {
+    "Q27686": "hotel"
+   },
+   "sightseeing": {
+    "Q33506": "museum",
+    "Q570116": "tourist attraction",
+    "Q194195": "amusement park",
+    "Q43501": "zoo",
+    "Q2281788": "public aquarium",
+    "Q1007870": "art gallery",
+    "Q16560": "palace",
+    "Q23413": "castle"
+   }
+  }
+ }
+}
