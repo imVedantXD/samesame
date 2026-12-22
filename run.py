@@ -14,6 +14,7 @@ Stop with Ctrl+C.
 import argparse
 import os
 import shutil
+import signal
 import socket
 import subprocess
 import sys
@@ -96,6 +97,7 @@ def main():
         os.environ["SAMESAME_AUTOMERGE"] = "0"
     shown = "localhost" if a.host in ("127.0.0.1", "0.0.0.0", "localhost") else a.host
     print(f"\n    SameSame: open http://{shown}:{a.port} and press \"Guided tour\". Ctrl+C stops it.\n", flush=True)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))  # `kill` ends through the clean-up below, as Ctrl+C does
     try:
         uvicorn.run("samesame.api:app", host=a.host, port=a.port)
     finally:

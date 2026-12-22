@@ -1,5 +1,6 @@
 """`python run.py` is the one command in the README: build, ranker, API and web page.
-This starts it for real, on its own ports and its own store, and stops it with Ctrl+C."""
+This starts it for real, on its own ports and its own store, and stops it: once with Ctrl+C,
+once the way `kill` or a process manager does."""
 import json
 import os
 import shutil
@@ -30,11 +31,16 @@ def listening(port):
 
 @pytest.mark.skipif(sys.platform == "win32", reason="this test stops the launcher with a POSIX signal")
 def test_run_py_serves_the_demo_and_cleans_up(tmp_path):
+    serve_and_stop(tmp_path, signal.SIGINT)                       # Ctrl+C
+    serve_and_stop(tmp_path, signal.SIGTERM)                      # kill
+
+
+def serve_and_stop(tmp_path, stop_signal):
     port, ranker_port = free_port(), free_port()
     env = {**os.environ, "SAMESAME_DB": str(tmp_path / "catalog.db"), "SAMESAME_SNAPSHOT": str(tmp_path / "catalog.json")}
     for name in ("HOST", "PORT", "RANKER_PORT", "SAMESAME_RANKER_URL", "SAMESAME_REVIEW_TOKEN", "SAMESAME_AUTOMERGE"):
         env.pop(name, None)
-    log = open(tmp_path / "run.log", "w", encoding="utf-8")
+    log = open(tmp_path / "run.log", "w", encoding="utf-8")                 # the second start reads the store of the first
     proc = subprocess.Popen([sys.executable, str(ROOT / "run.py"), "--port", str(port), "--ranker-port", str(ranker_port)],
                             cwd=tmp_path, env=env, stdout=log, stderr=subprocess.STDOUT)
     base = f"http://127.0.0.1:{port}"
@@ -60,12 +66,12 @@ def test_run_py_serves_the_demo_and_cleans_up(tmp_path):
         assert (tmp_path / "catalog.db").exists() and not (tmp_path / "data").exists()      # only where it was told to write
         assert listening(ranker_port) == bool(shutil.which("go"))
     finally:
-        proc.send_signal(signal.SIGINT)                           # Ctrl+C
+        proc.send_signal(stop_signal)
         try:
             proc.wait(timeout=20)
         except subprocess.TimeoutExpired:
             proc.kill()
-            pytest.fail("run.py did not stop on Ctrl+C")
+            pytest.fail(f"run.py did not stop on {stop_signal.name}")
         finally:
             log.close()
     assert not listening(port) and not listening(ranker_port)     # nothing is left running
