@@ -9,16 +9,22 @@ Stated so that a reader can judge the results, and so that we do not defend what
    every listing. Its error rates are our estimate of real feeds, not a measurement of them:
    per supplier, 4–30% of listings are thin (a fact is missing), 3–10% use wording outside the
    vocabulary, 1–7% carry a typo. The exact rates are printed in `results/metrics.json`
-   (`test_set.feed_rates`).
+   (`test_set.feed_rates`). One assumption has already shown its cost: in the simulated tour
+   feeds a supplier's coordinates are a meeting point and can be kilometres off, so the
+   sightseeing model trusts the name more than the distance. On real museums it merged two sites
+   of one museum 6.5 km apart (`docs/RESULTS.md`, section 11).
 2. **The simulator and the matcher were written by the same team.** To limit the advantage this
    gives, the model is fitted on ten cities and reported on four others; the simulator injects
    phrases that the vocabulary does not contain; the benchmark is repeated at half and double the
-   error rates; and the product tier is also run on a real public dataset
-   (`docs/RESULTS.md`, sections 9 and 10).
+   error rates; and the product tier is also run on real data twice, a public restaurant
+   benchmark and real hotels and attractions from OpenStreetMap and Wikidata
+   (`docs/RESULTS.md`, sections 9, 10 and 11).
 3. **Some listings cannot be resolved from text.** The simulator sometimes drops the one word
    that distinguishes two options. Wrong pairs caused by this are counted and reported
    separately, not excluded.
-4. **English only.** Titles, inclusions and cancellation text are English.
+4. **English only.** Titles, inclusions and cancellation text are English. Nothing is translated:
+   on real Paris attractions most of the missed pairs are a French name against an English one
+   (`docs/RESULTS.md`, section 11).
 5. **Photos are identifiers.** Image de-duplication in the demo detects the same asset under
    different URLs. Perceptual matching of real photos is not built.
 
@@ -57,11 +63,15 @@ Stated so that a reader can judge the results, and so that we do not defend what
 ## Limits you should know before you rely on this
 
 - Largest run: about 106,000 listings on a 2-CPU, 2 GB machine. Nothing larger was tested.
-- Environments. The requirements were installed into a clean environment and all 100 tests run
-  on Linux (x86-64) with Python 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15; all six built the same demo
-  catalogue, byte for byte. For Windows and macOS we checked that every dependency has a
-  ready-made build for those Python versions, so nothing has to be compiled, and the code avoids
-  what differs there (text encodings, file types, process handling). It was not run on either.
+- Environments. The requirements were installed into a clean environment and all 103 Python tests
+  run on Linux (x86-64) with Python 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15; all six built the same
+  demo catalogue, byte for byte. The 13 Go tests ran with Go 1.24. For Windows and macOS we checked
+  that every dependency has a ready-made build for those Python versions, so nothing has to be
+  compiled, and the code avoids what differs there (text encodings, file types, process handling).
+  It was not run on either.
+- Docker. The image was built with Docker 26 and run on Linux (x86-64): the demo answered within
+  twelve seconds of the start, with the Go ranker, and every test passed inside the container. It
+  was not built on Apple or other ARM machines, and not on Docker Desktop.
 - Dense destinations cost more than linearly, because candidate pairs per record grow
   (`docs/RESULTS.md`, section 8).
 - The PostgreSQL port is described, not run.

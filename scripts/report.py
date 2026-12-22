@@ -103,8 +103,8 @@ def real_places(r, add):
         f"hotel that changed its name. {missed['hotel']['never_compared']} hotel pairs were never compared, because the two names "
         f"share no word that blocking can use ('MarcoPolo Hotel', 'Marco Polo Hotel').")
     add("- **One bug found and fixed.** The cleaner dropped a plain apostrophe but turned a typographic one into a space, so "
-        "'L'Antoine' and 'L’Antoine' were different words. The fix moved no row of this table by more than one pair. No simulated "
-        "feed contains the character, so sections 1 to 10 are unchanged.")
+        "the hotel L'Antoine became `lantoine` in one source and `l antoine` in the other. The fix moved no row of this table "
+        "by more than one pair. No simulated feed contains the character, so sections 1 to 10 are unchanged.")
     refit, pf = r.get("refit_on_tag_labels"), plain["hotel"]["fit"]
     if refit and not any(refit[v]["merges_automatically"] for v, _ in V):
         add(f"- **Fitting on the tag.** We also fitted the pair model on the tagged pairs of the other ten cities, with the usual "
@@ -141,7 +141,10 @@ def main():
         "the share that truly are. Recall: of the truly-same pairs, the share it finds.")
     add("- **Baselines** are tuned on the training cities for their best F1, the same data SameSame is fitted on.")
     add("- **These are not results on TBO data.** They show how the method behaves on feeds with known truth. "
-        "The same script runs unchanged on labelled TBO pairs.\n")
+        "The same script runs unchanged on labelled TBO pairs.")
+    if (ROOT / "results" / "real_places.json").exists():
+        add("- **Section 11 is the exception:** real hotels and attractions from two open sources, for the product level only.")
+    add("")
 
     add("## 1. Can two offers be compared? (variant level)\n")
     for v, name in V:

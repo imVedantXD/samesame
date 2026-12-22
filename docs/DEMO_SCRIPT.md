@@ -52,6 +52,12 @@ version if you would rather use your own voice. Numbers in it are from the bench
 
 10. Finally, every build and every human decision leaves a receipt, chained to the one before it, so history cannot be edited quietly. That is SameSame. Match the product. Keep the difference. Explain the choice. The code, one hundred tests, and every number shown here are in the repository. Thank you.
 
+Two things have changed since the recording. It says "one hundred tests": there are 116 now
+(103 in Python, 13 in Go). And step 9 can add one sentence: "On real hotels from OpenStreetMap and
+Wikidata, with the models unchanged, it found 93.5% of 674 known pairs, and 92.8% of its merges agree
+with the tag." Say both live. If asked why 92.8% and not 100, the answer is in `docs/RESULTS.md`,
+section 11: the tag is imperfect, and some merges are real mistakes.
+
 ## If something breaks
 
 - **The page does not load.** Check the terminal. `python run.py` again takes a few seconds.

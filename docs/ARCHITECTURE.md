@@ -58,8 +58,9 @@ every search. The two only share a file.
 | `run.py` | Starts the offline job, the Go ranker and the API together | The same command on Windows, macOS and Linux |
 | `ranker/main.go` | The online ranker | Go standard library only, about 700 lines |
 | `ui/` | Web demo: search, product, why-sheet, review desk, proof, audit | No framework, no build step, no network calls to third parties |
-| `scripts/` | `simulate.py`, `train.py`, `benchmark.py`, `report.py` | Everything in `docs/RESULTS.md` comes from these |
-| `tests/` | 100 tests | Includes Go-versus-Python parity |
+| `scripts/` | `simulate.py`, `train.py`, `benchmark.py`, `real_places.py`, `report.py` | Everything in `docs/RESULTS.md` comes from these |
+| `tests/`, `ranker/main_test.go` | 103 Python tests, 13 Go tests | Include Go-versus-Python parity and the check on real places |
+| `Dockerfile` | The demo and the tests in a container | Python 3.13 and Go; the service runs as an ordinary user |
 
 ## 3. The offline job
 

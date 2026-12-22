@@ -86,7 +86,7 @@ with these inputs the largest term is failed bookings, then margin lost to overp
 
 | Risk | What we do about it |
 |---|---|
-| Real feeds are messier than our simulator | At double the error rates precision held and recall fell (RESULTS §9): the cost is review time, not wrong merges |
+| Real feeds are messier than our simulator | At double the error rates precision held and recall fell (RESULTS §9): the cost is review time, not wrong merges. On real hotel names from open data the product tier found 93.5% of the known pairs, and 92.8% of its merges agreed with an imperfect truth (RESULTS §11): close to the simulator, not equal to it |
 | Too many questions | Rules first; items ordered by money; unanswered options still sell |
 | A reviewer answers wrongly | Named receipts; undo; decisions are data and can be audited in bulk |
 | Supplier ids change between feed and live search | Those offers return as unmatched and are sold on their own |

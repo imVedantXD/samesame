@@ -10,6 +10,7 @@ How data enters, what is kept, who may change it, and what we may claim about it
 | Training and held-out feeds | `data/train/`, `data/test/` (not committed) | `python scripts/simulate.py --split all` | Same |
 | Pair models | `models/pair_*.json` | `python scripts/train.py` on `data/train/` | Ours. Plain numbers (trees and thresholds), no code inside |
 | Fodors-Zagats restaurant pairs | `data/external/` (not committed) | `python scripts/fetch_public_data.py` | Public research benchmark from the DeepMatcher data release. Used for evaluation only and not redistributed here |
+| Real hotels and attractions | `data/open/` | OpenStreetMap and Wikidata, downloaded on 22 December 2026 by `python scripts/real_places.py fetch` | © OpenStreetMap contributors, ODbL; Wikidata, CC0. Public places. Evaluation only; notice in `data/open/README.md` |
 | Fonts | `ui/fonts/` | Poppins, DM Serif Display, IBM Plex Mono | SIL Open Font License; licence texts are in the folder |
 
 There is **no TBO data** in this repository, no scraped data, and no personal data.
@@ -72,9 +73,10 @@ contract; decisions and receipts indefinitely; quarantined rows for 30 days.
 ## 7. Rules for what we claim
 
 1. Every number in the README, the documents, the slides and the video comes from a run of
-   `scripts/benchmark.py` or from the running demo, and is written by `scripts/report.py` or
-   copied from the screen.
-2. Every screen and every results page says that the feeds are simulated.
+   `scripts/benchmark.py` or `scripts/real_places.py`, or from the running demo, and is written
+   by `scripts/report.py` or copied from the screen.
+2. Every screen and every results page says that the feeds are simulated. The result on real
+   places says that its truth is a tag written by volunteers, and lists every merge against it.
 3. Baselines are tuned on the same training data as SameSame.
 4. Examples in the loss calculator are labelled as examples. Rates are measured; volumes and
    unit costs are inputs.

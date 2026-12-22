@@ -50,7 +50,8 @@ the baseline, because the pairs we do find are the well-described, high-traffic 
 You should believe them as a description of how the method behaves, not as a forecast for TBO.
 We took four precautions: the model is fitted on ten cities and reported on four others; the
 simulator contains wording the vocabulary has never seen; we repeated the test at half and at
-double the error rates; and we ran the product tier on a real public dataset. The benchmark
+double the error rates; and we ran the product tier on real data twice: a public restaurant
+benchmark, and real hotels and attractions from OpenStreetMap and Wikidata. The benchmark
 script runs unchanged on labelled TBO pairs, and that is the first thing we would do with access.
 
 **You wrote both the simulator and the matcher. Isn't that circular?**
@@ -66,6 +67,17 @@ a 1% error budget cannot be proven (it needs 299), so the system declined to mer
 22 pairs to review, 21 of them true matches. At a 5% budget it merged 19 pairs, all 19
 correct. At a plain cut-off the same model scores F1 0.977. It is a small and easy benchmark;
 we use it to show the product tier is not tied to our simulator, nothing more.
+
+**And on real hotels?**
+OpenStreetMap and Wikidata as two suppliers, the OpenStreetMap `wikidata` tag as truth, four
+held-out cities, the models as shipped. Of 674 known hotel pairs SameSame found 93.5%; an
+identical-name rule finds 56.7%. 92.8% of its merges agree with the tag. That is below the
+99% on simulated feeds, for two reasons we can show: the tag is imperfect (Wikidata often has
+two items for one hotel), and there are real mistakes, such as two neighbouring Paris hotels
+with nearly the same name. For attractions: 73.1% found, 89.6% agreement, and most misses are
+a French name against an English one. A fuzzy rule tuned on real names is behind us on hotels
+(F1 0.906 against 0.931) and slightly ahead on sightseeing (0.825 against 0.805). It checks
+the product level only: no rooms, no options, no prices. Say all of that; do not round it up.
 
 **Where does it fail?**
 Three places. When a supplier drops the one word that distinguishes two options, we merge them
@@ -127,8 +139,9 @@ receipt carrying the hash of the previous one; a test edits the log and the chec
 We did not build accounts and roles.
 
 **Is it tested?**
-100 tests: each tier, the adapters, the whole pipeline against the simulator's truth, the store
-including tamper detection and restart, the API, and Go-versus-Python parity.
+103 Python tests: each tier, the adapters, the whole pipeline against the simulator's truth, the
+store including tamper detection and restart, the API, Go-versus-Python parity and the check on
+real places. 13 Go tests: the ranking rules, one at a time. The same tests pass inside the Docker image.
 
 **Did you use AI to build this?**
 Yes, an AI coding agent wrote most of the code under our direction, and the README says so. The
